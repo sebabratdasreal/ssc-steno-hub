@@ -1,0 +1,3638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC Steno Hub — Pathsala / Assam Grade C Edition</title>
+  <style>
+/* SSC Stenographer Hub — Indian Government CBT Exam-Portal Theme
+ * Pathsala / Assam Edition | Target: Grade C (100 WPM, 155+ CBT, Age 18)
+ */
+
+:root {
+  --bg-canvas: #f4f6f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --gov-navy: #0f2942;
+  --gov-navy-dark: #091a2b;
+  --gov-navy-light: #1a3d5c;
+  --blue: #1d4ed8;
+  --blue-hover: #1e40af;
+  --blue-soft: #eff6ff;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+  --green: #15803d;
+  --green-soft: #f0fdf4;
+  --green-border: #86efac;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fcd34d;
+  --red: #b91c1c;
+  --red-soft: #fef2f2;
+  --red-border: #fca5a5;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --radius: 2px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Institutional Header Strip */
+.gov-accent-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #ea580c 0%, #ea580c 33.3%, #ffffff 33.3%, #ffffff 66.6%, #15803d 66.6%, #15803d 100%);
+}
+
+.gov-header {
+  background: var(--gov-navy);
+  color: #ffffff;
+  border-bottom: 2px solid var(--gov-navy-dark);
+}
+
+.gov-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--gov-navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Navigation Bar */
+.gov-nav {
+  background: var(--gov-navy-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gov-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  overflow-x: auto;
+  gap: 2px;
+}
+
+.gov-nav a {
+  color: #cbd5e1;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gov-nav a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+}
+
+.gov-nav a.active {
+  color: #ffffff;
+  background: rgba(29, 78, 216, 0.35);
+  border-bottom-color: #60a5fa;
+}
+
+/* Main Container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* Exam Lock Banner */
+.exam-lock-banner {
+  background: #fffbeb;
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid var(--amber);
+  color: #78350f;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.exam-lock-on .exam-lock-banner {
+  display: flex;
+}
+
+/* Target Info Strip */
+.meta-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gov-navy);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.meta-strip-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12.5px;
+}
+
+.meta-item strong {
+  color: var(--gov-navy);
+  font-family: var(--font-mono);
+}
+
+/* Cards & Panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.panel-header {
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.panel-body {
+  padding: 14px;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.grid-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-sidebar { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .container { padding: 10px; }
+}
+
+/* KPI Boxes */
+.kpi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  margin-top: 2px;
+}
+
+.kpi-sub {
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.badge-pass { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+.badge-fail { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+.badge-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge-info { background: var(--blue-soft); border-color: #93c5fd; color: var(--blue); }
+.badge-navy { background: var(--gov-navy); border-color: var(--gov-navy-dark); color: #ffffff; }
+
+/* Progress Bars / Meters */
+.meter {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.25s ease;
+}
+
+.meter-fill.green { background: var(--green); }
+.meter-fill.amber { background: var(--amber); }
+.meter-fill.red { background: var(--red); }
+
+.meter-sm { height: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--blue);
+  border-color: var(--blue-hover);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--blue-hover);
+}
+
+.btn-navy {
+  background: var(--gov-navy);
+  border-color: var(--gov-navy-dark);
+  color: #ffffff;
+}
+
+.btn-navy:hover:not(:disabled) {
+  background: var(--gov-navy-light);
+}
+
+.btn-danger {
+  background: var(--red);
+  border-color: #991b1b;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btn-success {
+  background: var(--green);
+  border-color: #166534;
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #166534;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Toggle Switch (Exam Lock) */
+.lock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.lock-toggle.is-on {
+  background: #b45309;
+  border-color: #fcd34d;
+  color: #fffbeb;
+}
+
+/* Form Elements */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gov-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--text);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(29, 78, 216, 0.25);
+  border-color: var(--blue);
+}
+
+/* Locked Monospace Editor */
+.mono-editor {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #fdfefe;
+  color: var(--text);
+  resize: vertical;
+  min-height: 220px;
+}
+
+.mono-editor:focus {
+  outline: 2px solid rgba(29, 78, 216, 0.25);
+  border-color: var(--blue);
+}
+
+.mono-editor.is-locked {
+  border-left: 4px solid var(--amber);
+}
+
+/* Timer Display */
+.timer-box {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  background: var(--gov-navy);
+  color: #f8fafc;
+  border: 1px solid var(--gov-navy-dark);
+  text-align: center;
+  min-width: 132px;
+}
+
+.timer-box.warning {
+  background: var(--red);
+  border-color: #7f1d1d;
+  animation: pulse-warn 1s steps(2, start) infinite;
+}
+
+@keyframes pulse-warn {
+  to { opacity: 0.78; }
+}
+
+/* Teleprompter */
+.teleprompter-box {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-strong);
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.teleprompter-box .tp-word {
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.teleprompter-box .tp-word.active {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.teleprompter-box .tp-word.done {
+  color: var(--text-light);
+}
+
+.teleprompter-box.is-blind .tp-word {
+  color: transparent;
+  background: #e2e8f0;
+  user-select: none;
+}
+
+.teleprompter-box.is-blind .tp-word.active {
+  background: var(--gov-navy);
+  color: transparent;
+}
+
+/* Diagnostic Box */
+.diag-box {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border: 1px solid #334155;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.gov-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+table.gov-table th,
+table.gov-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.gov-table th {
+  background: var(--gov-navy);
+  color: #ffffff;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+table.gov-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* Diff Audit */
+.diff-view {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.9;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.diff-ok { color: #1e293b; }
+.diff-miss {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  padding: 0 3px;
+  text-decoration: line-through;
+}
+.diff-sub {
+  background: var(--amber-soft);
+  color: #92400e;
+  border: 1px solid var(--amber-border);
+  padding: 0 3px;
+}
+.diff-extra {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  padding: 0 3px;
+}
+.diff-half {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #c4b5fd;
+  padding: 0 3px;
+}
+
+/* Typing Lab Prompt */
+.typing-prompt {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 1.8;
+  letter-spacing: 0.4px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  user-select: none;
+  word-break: break-word;
+}
+
+.typing-prompt .ch-done { color: var(--green); }
+.typing-prompt .ch-err { background: var(--red-soft); color: var(--red); text-decoration: underline; }
+.typing-prompt .ch-cur { background: var(--blue); color: #ffffff; padding: 0 1px; }
+
+/* Finger-Guide Keyboard */
+.keyboard-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.keyboard {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #e2e8f0;
+  border: 1px solid var(--border-strong);
+  padding: 8px;
+  min-width: 720px;
+}
+
+.kb-row {
+  display: flex;
+  gap: 5px;
+}
+
+.kb-key {
+  min-width: 44px;
+  height: 40px;
+  border: 1px solid #64748b;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  line-height: 1.1;
+}
+
+.kb-key.wide-15 { min-width: 66px; }
+.kb-key.wide-175 { min-width: 77px; }
+.kb-key.wide-2 { min-width: 88px; }
+.kb-key.wide-space { min-width: 280px; }
+
+.kb-key .miss-count {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--red);
+  position: absolute;
+  top: 2px;
+  right: 3px;
+}
+
+/* Finger Zone Colors */
+.fz-lp { border-bottom: 4px solid #dc2626; }
+.fz-lr { border-bottom: 4px solid #ea580c; }
+.fz-lm { border-bottom: 4px solid #ca8a04; }
+.fz-li { border-bottom: 4px solid #16a34a; }
+.fz-th { border-bottom: 4px solid #475569; }
+.fz-ri { border-bottom: 4px solid #0284c7; }
+.fz-rm { border-bottom: 4px solid #2563eb; }
+.fz-rr { border-bottom: 4px solid #7c3aed; }
+.fz-rp { border-bottom: 4px solid #db2777; }
+
+.kb-key.is-target {
+  background: var(--gov-navy) !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px #60a5fa;
+}
+
+.kb-key.heat-low { background: #fef9c3; }
+.kb-key.heat-mid { background: #fed7aa; }
+.kb-key.heat-high { background: #fecaca; }
+
+.finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.finger-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.finger-dot {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+}
+
+/* Module Link Cards */
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gov-navy);
+  padding: 14px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.module-card:hover {
+  border-color: var(--blue);
+  border-top-color: var(--blue);
+  text-decoration: none;
+  background: var(--surface-alt);
+}
+
+.module-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--gov-navy);
+}
+
+.module-card p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Roadmap Checklists */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.checklist-item:last-child {
+  border-bottom: none;
+}
+
+.checklist-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.checklist-item.is-done label {
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 84px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.daily-row:last-child { border-bottom: none; }
+
+@media (max-width: 640px) {
+  .daily-row {
+    grid-template-columns: 22px 1fr;
+  }
+}
+
+/* Embedded Sheet Slot */
+.sheet-embed-frame {
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+}
+
+/* Toast Notification */
+#hub-toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--gov-navy);
+  color: #ffffff;
+  border: 1px solid #60a5fa;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  z-index: 9999;
+  display: none;
+  max-width: 380px;
+}
+
+#hub-toast.is-visible { display: block; }
+#hub-toast.is-warn { background: var(--amber); border-color: #fde68a; }
+#hub-toast.is-error { background: var(--red); border-color: #fecaca; }
+
+/* Utility Helpers */
+.mt-0 { margin-top: 0; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mb-0 { margin-bottom: 0; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.text-muted { color: var(--text-muted); }
+.text-sm { font-size: 12px; }
+.text-xs { font-size: 11px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.flex-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+/* Footer */
+.gov-footer {
+  max-width: 1280px;
+  margin: 16px auto 24px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Print Rules */
+@media print {
+  body { background: #ffffff; color: #000000; font-size: 11.5px; }
+  .gov-accent-bar, .gov-nav, .no-print, #hub-toast, .sheet-embed-frame { display: none !important; }
+  .gov-header { background: #ffffff; color: #000000; border-bottom: 2px solid #000000; }
+  .brand-title, .brand-subtitle { color: #000000; }
+  .brand-emblem { background: #ffffff; color: #000000; border-color: #000000; }
+  .panel { border: 1px solid #000000; break-inside: avoid; }
+  .panel-header { background: #f1f5f9; }
+  .container { max-width: 100%; padding: 0; }
+  table.gov-table th { background: #e2e8f0; color: #000000; border: 1px solid #000000; }
+}
+
+
+/* Single-File Tab Switching */
+.app-tab-view { display: none; }
+.app-tab-view.is-active { display: block; }
+.gov-nav button.nav-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #cbd5e1;
+  padding: 9px 14px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gov-nav button.nav-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.gov-nav button.nav-tab.active {
+  color: #ffffff;
+  background: rgba(29, 78, 216, 0.35);
+  border-bottom-color: #60a5fa;
+}
+
+  </style>
+</head>
+<body>
+  <div class="gov-accent-bar"></div>
+  <header class="gov-header">
+    <div class="gov-header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem">SSC</div>
+        <div>
+          <div class="brand-title">SSC Stenographer Grade C — Prep &amp; Skill-Test Hub</div>
+          <div class="brand-subtitle">PATHSALA / ASSAM EDITION &bull; TARGET: 100 WPM &bull; 155+ CBT &bull; AGE 18 (FIRST ATTEMPT)</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="exam-lock-btn" class="lock-toggle" type="button" aria-pressed="true">EXAM LOCK: ON</button>
+      </div>
+    </div>
+    <nav class="gov-nav" aria-label="Primary modules">
+      <div class="gov-nav-inner">
+        <button type="button" class="nav-tab active" data-tab="home">Home Hub</button>
+        <button type="button" class="nav-tab" data-tab="simulator">Dictation Simulator</button>
+        <button type="button" class="nav-tab" data-tab="typing">Typing Lab</button>
+        <button type="button" class="nav-tab" data-tab="roadmap">Roadmap &amp; Check-In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="exam-lock-banner" role="status">
+      <span><strong>EXAM-LOCK MODE ACTIVE:</strong> Paste, copy, cut, drop, and autocomplete are restricted inside test editors to replicate SSC skill-test hall conditions.</span>
+      <button id="banner-unlock-btn" class="btn btn-sm" type="button">Turn Off</button>
+    </div>
+
+    <div id="view-home" class="app-tab-view is-active">
+<div class="meta-strip">
+      <div class="meta-strip-items">
+        <div class="meta-item">Exam: <strong>SSC Steno Grade C</strong></div>
+        <div class="meta-item">Shorthand: <strong>100 WPM (10 min)</strong></div>
+        <div class="meta-item">English Transcription: <strong>40 min</strong></div>
+        <div class="meta-item">CBT Target: <strong>155+ / 200</strong></div>
+        <div class="meta-item">Error Limit: <strong id="meta-err-limit">UR &le; 5.0%</strong></div>
+      </div>
+      <div class="flex-row">
+        <label for="home-category" class="text-xs mono" style="font-weight:700;color:#0f2942;">CATEGORY:</label>
+        <select id="home-category" aria-label="Candidate Category">
+          <option value="UR">UR (&le; 5% errors)</option>
+          <option value="OBC">OBC (&le; 7% errors)</option>
+          <option value="SC">SC (&le; 7% errors)</option>
+          <option value="ST">ST (&le; 7% errors)</option>
+          <option value="EWS">EWS (&le; 7% errors)</option>
+        </select>
+        <button class="btn btn-sm no-print" type="button" onclick="window.print()">Print Hub</button>
+      </div>
+    </div>
+
+    <!-- Daily Work Meter -->
+    <section class="panel" aria-labelledby="daily-meter-title">
+      <div class="panel-header">
+        <h2 class="panel-title" id="daily-meter-title">Daily Work Meter &amp; Readiness Status</h2>
+        <div class="flex-row">
+          <span class="badge badge-info" id="meter-date-badge">TODAY</span>
+          <span class="badge badge-navy" id="meter-streak-badge">STREAK: 0 DAYS</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="grid-4 mb-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Minutes Completed</div>
+            <div class="kpi-value" id="kpi-min-done">0 / 240</div>
+            <div class="kpi-sub" id="kpi-min-pct">0% of daily target</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Daily Blocks Done</div>
+            <div class="kpi-value" id="kpi-blocks-done">0 / 6</div>
+            <div class="kpi-sub">Theory, Typing, Dictation, Trans., CBT, Audit</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Current Streak</div>
+            <div class="kpi-value" id="kpi-streak">0 d</div>
+            <div class="kpi-sub">Counts when &ge; 50% daily target logged</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Overall Readiness</div>
+            <div class="kpi-value" id="kpi-readiness">0%</div>
+            <div class="kpi-sub">Weighted: Roadmap 35%, Sim 35%, Typing 15%, Habit 15%</div>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <div class="flex-between text-xs mono mb-2">
+            <span><strong>DAILY OUTPUT PROGRESS</strong></span>
+            <span id="daily-bar-label">0 min / 240 min (0%)</span>
+          </div>
+          <div class="meter">
+            <div class="meter-fill" id="daily-meter-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <div class="flex-between text-xs mono mb-2">
+            <span><strong>GRADE C READINESS BAR</strong></span>
+            <span id="readiness-bar-label">0%</span>
+          </div>
+          <div class="meter">
+            <div class="meter-fill green" id="readiness-meter-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex-between mt-3">
+          <div class="flex-row">
+            <label for="daily-target-input" class="text-xs mono" style="font-weight:700;color:#0f2942;">DAILY TARGET (MIN):</label>
+            <input id="daily-target-input" type="number" min="30" max="720" step="15" style="width:90px;" />
+            <button id="save-target-btn" class="btn btn-sm btn-primary" type="button">Update Target</button>
+          </div>
+          <div class="btn-group">
+            <a href="#roadmap" data-switch-tab="roadmap" class="btn btn-sm btn-navy">Log Daily Blocks</a>
+            <a href="#typing-missed" data-switch-tab="typing" data-typing-mode="missed" class="btn btn-sm" id="missed-queue-link">Missed Words Queue: 0</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules Grid -->
+    <section class="grid-3 mb-3" aria-label="Training modules">
+      <a class="module-card" href="#simulator" data-switch-tab="simulator">
+        <div>
+          <div class="flex-between mb-2">
+            <span class="badge badge-info">MODULE 01</span>
+            <span class="badge" id="sim-status-badge">READY</span>
+          </div>
+          <h3>Dictation &amp; Skill-Test Simulator</h3>
+          <p>Multi-tier audio engine (Web Speech API, Web Audio 60–120 WPM metronome + teleprompter, local MP3/WAV player), exam timer, locked editor, Grade C error audit, and history.</p>
+        </div>
+        <span class="btn btn-primary btn-sm">Launch Simulator &rarr;</span>
+      </a>
+
+      <a class="module-card" href="#typing" data-switch-tab="typing">
+        <div>
+          <div class="flex-between mb-2">
+            <span class="badge badge-info">MODULE 02</span>
+            <span class="badge" id="typing-status-badge">0 WPM</span>
+          </div>
+          <h3>Touch-Typing &amp; Error-Queue Lab</h3>
+          <p>Home/Top/Bottom row drills, punctuation, SSC parliamentary vocabulary, missed-words handoff queue, color-coded finger keyboard, and per-key miss heatmap.</p>
+        </div>
+        <span class="btn btn-primary btn-sm">Open Typing Lab &rarr;</span>
+      </a>
+
+      <a class="module-card" href="#roadmap" data-switch-tab="roadmap">
+        <div>
+          <div class="flex-between mb-2">
+            <span class="badge badge-info">MODULE 03</span>
+            <span class="badge" id="roadmap-status-badge">0 / 32</span>
+          </div>
+          <h3>Phase 1–8 Roadmap &amp; Check-In</h3>
+          <p>Day 0 post-Class 10 boards through Exam Year checklist, interactive 6-block Daily Task Checklist feeding the Work Meter, and one-click Weekly Mentor Check-In exporter.</p>
+        </div>
+        <span class="btn btn-primary btn-sm">Open Roadmap &rarr;</span>
+      </a>
+    </section>
+
+    <!-- Recent History Snapshot -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Skill-Test Attempts</h2>
+        <a href="#simulator" data-switch-tab="simulator" class="btn btn-sm">Full History</a>
+      </div>
+      <div class="panel-body">
+        <div class="table-wrap">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Passage</th>
+                <th>Dict. WPM</th>
+                <th>Typed WPM</th>
+                <th>Category</th>
+                <th>Error %</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody id="recent-attempts-body">
+              <tr>
+                <td colspan="7" class="text-muted">No skill-test evaluations recorded yet. Run a timed dictation in the Simulator to populate this log.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embedded Google Sheet Slot -->
+    <section class="panel" id="tracker-embed">
+      <div class="panel-header">
+        <h2 class="panel-title">Master Tracker Sheet (Google Sheets Embed)</h2>
+        <div class="btn-group no-print">
+          <button id="toggle-sheet-mode" class="btn btn-sm" type="button">Switch to Edit View</button>
+          <a class="btn btn-sm btn-primary" href="https://docs.google.com/spreadsheets/d/1JFry3BBSt4EmTqDXSZA5NnL_Gtk96SkIeWEcfpAbUec/edit" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+        </div>
+      </div>
+      <div class="panel-body">
+        <p class="text-xs text-muted mb-2 mono">
+          Source URL: <a href="https://docs.google.com/spreadsheets/d/1JFry3BBSt4EmTqDXSZA5NnL_Gtk96SkIeWEcfpAbUec/edit" target="_blank" rel="noopener noreferrer">https://docs.google.com/spreadsheets/d/1JFry3BBSt4EmTqDXSZA5NnL_Gtk96SkIeWEcfpAbUec/edit</a>
+          &mdash; If the sheet prompts to sign in or restricts framing, use <strong>Open in New Tab</strong> or set sharing to &ldquo;Anyone with the link can view&rdquo;.
+        </p>
+        <iframe
+          id="tracker-iframe"
+          class="sheet-embed-frame"
+          title="SSC Stenographer Master Tracker Spreadsheet"
+          src="https://docs.google.com/spreadsheets/d/1JFry3BBSt4EmTqDXSZA5NnL_Gtk96SkIeWEcfpAbUec/preview"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+    </div>
+
+    <div id="view-simulator" class="app-tab-view">
+<!-- Passage Selection -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">1. Passage Selection &amp; Custom Input</h2>
+        <span class="badge badge-info" id="passage-meta-badge">0 WORDS</span>
+      </div>
+      <div class="panel-body">
+        <div class="grid-3 mb-2">
+          <div class="field">
+            <label for="cat-filter">Category</label>
+            <select id="cat-filter">
+              <option value="All">All Categories</option>
+              <option value="Kailash Chandra">Kailash Chandra</option>
+              <option value="Editorial">Editorial</option>
+              <option value="Legal">Legal</option>
+              <option value="Administrative">Administrative</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="passage-select">Seeded Passage</label>
+            <select id="passage-select"></select>
+          </div>
+          <div class="field">
+            <label for="custom-toggle">Source Mode</label>
+            <div class="btn-group">
+              <button id="btn-load-selected" class="btn btn-sm btn-primary" type="button">Load Passage</button>
+              <button id="btn-toggle-custom" class="btn btn-sm" type="button">Paste Custom Passage</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="custom-passage-wrap" style="display:none;" class="mt-2">
+          <label for="custom-passage-text" class="text-xs mono" style="font-weight:700;color:#0f2942;">CUSTOM REFERENCE PASSAGE TEXT:</label>
+          <textarea id="custom-passage-text" class="mono-editor" style="min-height:110px;" placeholder="Paste any reference dictation passage here (e.g., KC transcript, editorial, or legal excerpt)..."></textarea>
+          <div class="btn-group mt-2">
+            <input id="custom-passage-title" type="text" placeholder="Custom passage title" style="min-width:240px;" />
+            <button id="btn-apply-custom" class="btn btn-sm btn-navy" type="button">Use Custom Passage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Tier Audio Engine -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">2. Multi-Tier Dictation Audio Engine</h2>
+        <div class="flex-row">
+          <span class="badge" id="engine-status-badge">ENGINE: IDLE</span>
+          <button id="btn-test-audio" class="btn btn-sm btn-navy" type="button">Test Audio</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="grid-4 mb-3">
+          <div class="field">
+            <label for="audio-tier">Active Audio Tier</label>
+            <select id="audio-tier">
+              <option value="auto">Auto (TTS &rarr; Metronome Fallback)</option>
+              <option value="tts">Tier 1: Web Speech API (TTS)</option>
+              <option value="metronome">Tier 2: Web Audio Metronome + Teleprompter</option>
+              <option value="file">Tier 3: Local MP3 / WAV File</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dict-wpm">Target Speed (WPM: <span id="dict-wpm-val">100</span>)</label>
+            <input id="dict-wpm" type="range" min="60" max="120" step="5" value="100" />
+          </div>
+          <div class="field">
+            <label for="voice-select">TTS Voice (Prefers en-IN / en-GB / en-US)</label>
+            <select id="voice-select">
+              <option value="">Detecting browser voices...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="chk-blind">Display Mode</label>
+            <div class="flex-row" style="height:32px;">
+              <input id="chk-blind" type="checkbox" checked />
+              <label for="chk-blind" style="text-transform:none;font-weight:600;">Blind Dictation (hide text)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 3 Local Audio Controls -->
+        <div id="local-audio-panel" style="display:none;" class="mb-3 kpi-card">
+          <div class="flex-between mb-2">
+            <strong class="text-xs mono" style="color:#0f2942;">TIER 3 — LOCAL MP3 / WAV / OGG AUDIO PLAYER</strong>
+            <div class="flex-row">
+              <label for="audio-rate" class="text-xs mono">Rate:</label>
+              <select id="audio-rate">
+                <option value="0.75">0.75x</option>
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.00x</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex-row mb-2">
+            <input id="local-audio-file" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/*" />
+            <span id="local-audio-name" class="text-xs text-muted mono">No file loaded</span>
+          </div>
+          <audio id="local-audio-el" controls style="width:100%;"></audio>
+        </div>
+
+        <!-- Dictation Transport & Live Counter -->
+        <div class="flex-between mb-2">
+          <div class="btn-group">
+            <button id="btn-dict-start" class="btn btn-primary" type="button">Start Dictation</button>
+            <button id="btn-dict-pause" class="btn" type="button" disabled>Pause</button>
+            <button id="btn-dict-stop" class="btn btn-danger" type="button" disabled>Stop</button>
+            <button id="btn-reveal-text" class="btn btn-sm" type="button">Toggle Text Visibility</button>
+          </div>
+          <div class="flex-row mono text-sm">
+            <span>Words: <strong id="spoken-count">0</strong> / <strong id="total-count">0</strong></span>
+            <span>|</span>
+            <span>Chunk: <strong id="chunk-count">0 / 0</strong></span>
+          </div>
+        </div>
+
+        <div class="meter mb-2">
+          <div class="meter-fill" id="dict-progress-fill" style="width:0%;"></div>
+        </div>
+
+        <!-- Synchronized Teleprompter -->
+        <div id="teleprompter" class="teleprompter-box is-blind" aria-live="polite">
+          Passage words will appear here for synchronized pacing. Toggle Blind Dictation to hide or show text.
+        </div>
+
+        <!-- Diagnostic Output -->
+        <div id="audio-diag-wrap" class="mt-2" style="display:none;">
+          <div class="flex-between mb-2">
+            <span class="text-xs mono" style="font-weight:700;color:#0f2942;">AUDIO DIAGNOSTIC REPORT</span>
+            <button id="btn-close-diag" class="btn btn-sm" type="button">Hide</button>
+          </div>
+          <div id="audio-diag-box" class="diag-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transcription Timer + Editor -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">3. Transcription Desk &amp; Exam Timer</h2>
+        <div class="flex-row">
+          <span class="badge badge-warn" id="timer-warning-badge" style="display:none;">FINAL MINUTE!</span>
+          <div class="timer-box" id="timer-display">40:00</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="flex-between mb-2">
+          <div class="btn-group">
+            <span class="text-xs mono" style="font-weight:700;color:#0f2942;">PRESET:</span>
+            <button class="btn btn-sm preset-timer" data-min="40" type="button">40-min (Grade C)</button>
+            <button class="btn btn-sm preset-timer" data-min="10" type="button">10-min</button>
+            <button class="btn btn-sm preset-timer" data-min="5" type="button">5-min</button>
+            <input id="custom-timer-min" type="number" min="1" max="120" value="40" style="width:68px;" aria-label="Custom timer minutes" />
+            <button id="btn-set-custom-timer" class="btn btn-sm" type="button">Set</button>
+          </div>
+          <div class="btn-group">
+            <button id="btn-timer-start" class="btn btn-sm btn-primary" type="button">Start Timer</button>
+            <button id="btn-timer-pause" class="btn btn-sm" type="button" disabled>Pause</button>
+            <button id="btn-timer-reset" class="btn btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <textarea
+          id="transcript-editor"
+          class="mono-editor is-locked"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type your shorthand transcription here. Paste/copy/autocomplete are blocked when Exam Lock is ON..."
+        ></textarea>
+
+        <div class="flex-between mt-2">
+          <div class="flex-row mono text-sm">
+            <span>Typed Words: <strong id="typed-word-count">0</strong></span>
+            <span>|</span>
+            <span>Live WPM: <strong id="live-typed-wpm">0</strong></span>
+            <span>|</span>
+            <label for="eval-category" class="text-xs" style="font-weight:700;color:#0f2942;">Category:</label>
+            <select id="eval-category">
+              <option value="UR">UR (&le; 5.0%)</option>
+              <option value="OBC">OBC (&le; 7.0%)</option>
+              <option value="SC">SC (&le; 7.0%)</option>
+              <option value="ST">ST (&le; 7.0%)</option>
+              <option value="EWS">EWS (&le; 7.0%)</option>
+            </select>
+            <label class="flex-row text-xs" style="cursor:pointer;">
+              <input id="chk-strict-punct" type="checkbox" />
+              Strict punctuation/case
+            </label>
+          </div>
+          <div class="btn-group">
+            <button id="btn-clear-editor" class="btn btn-sm" type="button">Clear Editor</button>
+            <button id="btn-evaluate" class="btn btn-success" type="button">Evaluate Transcription</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation & Diff Audit -->
+    <section class="panel" id="audit-panel" style="display:none;">
+      <div class="panel-header">
+        <h2 class="panel-title">4. Grade C Error Evaluation &amp; Word-Level Diff Audit</h2>
+        <div class="btn-group">
+          <span class="badge" id="eval-verdict-badge">PENDING</span>
+          <button id="btn-practice-missed" class="btn btn-sm btn-primary" type="button">Practice Missed Words &rarr;</button>
+          <button class="btn btn-sm no-print" type="button" onclick="window.print()">Print Audit</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="grid-4 mb-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Error Percentage</div>
+            <div class="kpi-value" id="res-error-pct">0.00%</div>
+            <div class="kpi-sub" id="res-threshold">Allowed: &le; 5.00%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Full / Half Mistakes</div>
+            <div class="kpi-value" id="res-mistakes">0 / 0</div>
+            <div class="kpi-sub">Total weighted: <span id="res-weighted">0.0</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Omitted / Sub / Extra</div>
+            <div class="kpi-value" id="res-breakdown">0 / 0 / 0</div>
+            <div class="kpi-sub">Reference words: <span id="res-ref-words">0</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Transcription Speed</div>
+            <div class="kpi-value" id="res-typed-wpm">0 WPM</div>
+            <div class="kpi-sub">Dictation target: <span id="res-dict-wpm">100 WPM</span></div>
+          </div>
+        </div>
+
+        <div class="flex-row text-xs mb-2">
+          <span class="diff-ok">Normal = Matched</span>
+          <span class="diff-miss">Strikethrough = Omitted</span>
+          <span class="diff-sub">Amber = Substituted (typed &rarr; expected)</span>
+          <span class="diff-half">Purple = Half Mistake (case/punct)</span>
+          <span class="diff-extra">Blue = Extra Word</span>
+        </div>
+        <div id="diff-view" class="diff-view"></div>
+      </div>
+    </section>
+
+    <!-- LocalStorage History -->
+    <section class="panel" id="history-section">
+      <div class="panel-header">
+        <h2 class="panel-title">5. Attempt History (localStorage)</h2>
+        <div class="btn-group no-print">
+          <button id="btn-export-history" class="btn btn-sm" type="button">Export CSV</button>
+          <button id="btn-clear-history" class="btn btn-sm btn-danger" type="button">Clear History</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="table-wrap">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Passage</th>
+                <th>Ref Words</th>
+                <th>Dict. WPM</th>
+                <th>Typed WPM</th>
+                <th>Category</th>
+                <th>Full / Half</th>
+                <th>Error %</th>
+                <th>Result</th>
+                <th class="no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div id="view-typing" class="app-tab-view">
+<!-- Drill Selector & Metrics -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Drill Mode Selection</h2>
+        <div class="btn-group">
+          <button id="btn-new-drill" class="btn btn-sm btn-primary" type="button">Restart Drill</button>
+          <button id="btn-toggle-heatmap" class="btn btn-sm" type="button">Heatmap: ON</button>
+          <button id="btn-reset-heatmap" class="btn btn-sm btn-danger" type="button">Reset Heatmap</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="btn-group mb-3" id="drill-tabs">
+          <button class="btn btn-sm btn-navy drill-tab" data-mode="home" type="button">Home Row</button>
+          <button class="btn btn-sm drill-tab" data-mode="top" type="button">Top Row</button>
+          <button class="btn btn-sm drill-tab" data-mode="bottom" type="button">Bottom Row</button>
+          <button class="btn btn-sm drill-tab" data-mode="punct" type="button">Punctuation &amp; Numbers</button>
+          <button class="btn btn-sm drill-tab" data-mode="ssc" type="button">SSC Words</button>
+          <button class="btn btn-sm drill-tab" data-mode="missed" type="button" id="tab-missed">Missed Words Queue (0)</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="kpi-card">
+            <div class="kpi-label">Gross WPM</div>
+            <div class="kpi-value" id="tp-gross">0</div>
+            <div class="kpi-sub">All chars / 5 / min</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Net WPM</div>
+            <div class="kpi-value" id="tp-net">0</div>
+            <div class="kpi-sub">Gross minus uncorrected errors</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Accuracy</div>
+            <div class="kpi-value" id="tp-acc">100%</div>
+            <div class="kpi-sub">Keystrokes correct</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Errors / Progress</div>
+            <div class="kpi-value" id="tp-err">0</div>
+            <div class="kpi-sub" id="tp-prog">0% completed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typing Prompt & Input -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title" id="active-drill-title">Home Row Drill</h2>
+        <span class="badge badge-info mono" id="tp-elapsed">00:00</span>
+      </div>
+      <div class="panel-body">
+        <div id="typing-prompt" class="typing-prompt mb-2"></div>
+        <textarea
+          id="typing-input"
+          class="mono-editor is-locked"
+          style="min-height:92px;"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Click here and start typing the highlighted text above..."
+        ></textarea>
+
+        <div class="flex-between mt-2">
+          <span class="text-xs text-muted mono">Tip: Keep eyes on the prompt. Errors are logged per expected key for the heatmap below.</span>
+          <div class="btn-group">
+            <button id="btn-log-typing" class="btn btn-sm btn-success" type="button">Log Session to Daily Work Meter</button>
+            <button id="btn-clear-missed" class="btn btn-sm" type="button" style="display:none;">Clear Missed Words Queue</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color-Coded Finger-Guide Keyboard + Heatmap -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Finger-Guide Keyboard &amp; Per-Key Miss Heatmap</h2>
+        <span class="badge badge-navy" id="next-key-badge">NEXT KEY: -</span>
+      </div>
+      <div class="panel-body">
+        <div class="keyboard-wrap">
+          <div class="keyboard" id="visual-keyboard"></div>
+        </div>
+
+        <div class="finger-legend">
+          <span><i class="finger-dot" style="background:#dc2626;"></i> L. Pinky</span>
+          <span><i class="finger-dot" style="background:#ea580c;"></i> L. Ring</span>
+          <span><i class="finger-dot" style="background:#ca8a04;"></i> L. Middle</span>
+          <span><i class="finger-dot" style="background:#16a34a;"></i> L. Index</span>
+          <span><i class="finger-dot" style="background:#475569;"></i> Thumbs (Space)</span>
+          <span><i class="finger-dot" style="background:#0284c7;"></i> R. Index</span>
+          <span><i class="finger-dot" style="background:#2563eb;"></i> R. Middle</span>
+          <span><i class="finger-dot" style="background:#7c3aed;"></i> R. Ring</span>
+          <span><i class="finger-dot" style="background:#db2777;"></i> R. Pinky</span>
+        </div>
+
+        <div class="mt-3">
+          <strong class="text-xs mono" style="color:#0f2942;">TOP MISSED KEYS:</strong>
+          <span id="top-missed-keys" class="text-xs mono text-muted"> No misses recorded yet.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div id="view-roadmap" class="app-tab-view">
+<!-- Interactive Daily Task Checklist -->
+    <section class="panel" id="daily-checklist">
+      <div class="panel-header">
+        <h2 class="panel-title">Daily Task Checklist (Feeds Home Hub Work Meter)</h2>
+        <div class="flex-row">
+          <span class="badge badge-info" id="rm-daily-date">TODAY</span>
+          <span class="badge badge-navy" id="rm-streak-badge">STREAK: 0 DAYS</span>
+          <button id="btn-reset-today" class="btn btn-sm no-print" type="button">Reset Today</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="flex-between mb-2 text-xs mono">
+          <span id="rm-daily-summary">0 / 240 min completed (0%) &bull; 0 / 6 blocks</span>
+          <span id="rm-target-display">Target: 240 min</span>
+        </div>
+        <div class="meter mb-3">
+          <div class="meter-fill" id="rm-daily-bar" style="width:0%;"></div>
+        </div>
+
+        <div id="daily-blocks-list"></div>
+      </div>
+    </section>
+
+    <!-- Phase 1–8 Roadmap -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Phase 1–8 Roadmap (Day 0 Post-Class 10 Boards &rarr; Exam Year)</h2>
+        <div class="flex-row">
+          <span class="badge badge-info" id="rm-overall-badge">0 / 32 DONE</span>
+          <button class="btn btn-sm no-print" type="button" onclick="window.print()">Print Roadmap</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="meter mb-3">
+          <div class="meter-fill green" id="rm-overall-bar" style="width:0%;"></div>
+        </div>
+        <div id="phases-container" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Weekly Mentor Check-In Exporter -->
+    <section class="panel" id="mentor-checkin">
+      <div class="panel-header">
+        <h2 class="panel-title">Weekly Mentor Check-In Exporter</h2>
+        <div class="btn-group no-print">
+          <button id="btn-prefill-checkin" class="btn btn-sm" type="button">Auto-Fill Latest Stats</button>
+          <button id="btn-copy-checkin" class="btn btn-sm btn-primary" type="button">Copy Report</button>
+          <button id="btn-download-checkin" class="btn btn-sm btn-navy" type="button">Download .md</button>
+          <button id="btn-save-checkin" class="btn btn-sm btn-success" type="button">Save to Weekly Log</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="grid-2">
+          <div>
+            <div class="grid-2 mb-2">
+              <div class="field">
+                <label for="ci-date">Date</label>
+                <input id="ci-date" type="date" />
+              </div>
+              <div class="field">
+                <label for="ci-steno-wpm">Shorthand WPM</label>
+                <input id="ci-steno-wpm" type="number" min="0" max="160" placeholder="e.g., 85" />
+              </div>
+              <div class="field">
+                <label for="ci-dict-acc">Dictation Accuracy %</label>
+                <input id="ci-dict-acc" type="number" min="0" max="100" step="0.1" placeholder="e.g., 94.5" />
+              </div>
+              <div class="field">
+                <label for="ci-type-wpm">Typing WPM</label>
+                <input id="ci-type-wpm" type="number" min="0" max="120" placeholder="e.g., 42" />
+              </div>
+              <div class="field">
+                <label for="ci-type-acc">Typing Accuracy %</label>
+                <input id="ci-type-acc" type="number" min="0" max="100" step="0.1" placeholder="e.g., 97.2" />
+              </div>
+              <div class="field">
+                <label for="ci-cbt">CBT Mock /200</label>
+                <input id="ci-cbt" type="number" min="0" max="200" step="0.5" placeholder="e.g., 142" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ci-fixes">Top 3 Fixes (one per line)</label>
+              <textarea id="ci-fixes" class="mono-editor" style="min-height:92px;" placeholder="1. Revise hook outlines for legal terms&#10;2. Reduce 'r/t' finger slips in Typing Lab&#10;3. Practice 50 English cloze/error-spotting Qs daily"></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ci-preview">Formatted Check-In Preview (One-Click Copy / Export)</label>
+            <textarea id="ci-preview" class="mono-editor" style="min-height:245px;" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <strong class="text-xs mono" style="color:#0f2942;">SAVED WEEKLY LOG:</strong>
+          <div class="table-wrap mt-2">
+            <table class="gov-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Steno WPM</th>
+                  <th>Dict. Acc %</th>
+                  <th>Typing WPM</th>
+                  <th>Typing Acc %</th>
+                  <th>CBT /200</th>
+                  <th>Top 3 Fixes</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="weekly-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="gov-footer">
+    <span>SSC Steno Hub &mdash; Pathsala / Assam Edition (Single-File Offline-Ready Portal)</span>
+    <span class="mono">All progress saved locally in browser localStorage</span>
+  </footer>
+
+  <script>
+window.SEEDED_PASSAGES = [{"id": "kc-01", "title": "Parliamentary Matter: Rural Infrastructure & Accountability", "category": "Kailash Chandra", "source": "KC-Style Practice Transcript", "targetWpm": 100, "wordCount": 195, "difficulty": "Standard", "text": "Sir, I rise to support the motion placed before this House regarding the urgent strengthening of rural infrastructure across the eastern and north-eastern States. For decades, hon. Members have repeatedly pointed out that agricultural productivity cannot grow in isolation from reliable road connectivity, cold storage facilities, and uninterrupted power supply. It is not merely a matter of sanctioning funds under the annual budget; what matters equally is timely execution, transparent monitoring, and strict accountability at the district level. Wherever local Panchayats and block offices have been actively consulted during project planning, the outcomes have been remarkably encouraging. On the other hand, delays in land acquisition, slow tender clearances, and weak coordination between departments have often pushed up project costs and deprived ordinary citizens of essential services. I therefore urge the hon. Minister to institute a quarterly review mechanism that tracks physical progress rather than merely financial expenditure. Special attention must also be paid to flood-prone districts so that embankments, culverts, and rural bridges withstand seasonal monsoons. If these practical steps are implemented in letter and spirit, employment opportunities will expand locally and young graduates will not be compelled to migrate in search of basic livelihood."}, {"id": "kc-02", "title": "Parliamentary Matter: Public Sector Training & Efficiency", "category": "Kailash Chandra", "source": "KC-Style Practice Transcript", "targetWpm": 80, "wordCount": 151, "difficulty": "Moderate", "text": "Mr. Deputy Chairman, I am grateful for the opportunity to place a few constructive suggestions concerning the modernization of public administration. In a developing democracy, citizens expect prompt, courteous, and error-free service from every government office they approach. While digital portals have simplified record keeping to a considerable extent, technology alone cannot replace the discipline and judgment of well-trained personnel. Regular induction courses, refresher workshops, and objective performance audits are essential to keep pace with changing statutory rules and public expectations. It has been observed that many routine grievances arise simply because files remain pending without clear written instructions. If every department enforces a fixed timeline for acknowledging representations and issuing speaking orders, public confidence in institutions will rise substantially. I request the Government to publish annual compliance figures showing disposal rates across subordinate offices, so that efficiency becomes a measurable habit rather than a ceremonial slogan during special awareness weeks."}, {"id": "ed-01", "title": "Editorial: Youth Skill Readiness in North-East India", "category": "Editorial", "source": "Editorial Practice Passage", "targetWpm": 100, "wordCount": 164, "difficulty": "Standard", "text": "Across smaller towns in Assam and neighbouring States, a quiet shift is visible among students completing secondary school. Instead of drifting passively into generic degree courses without a concrete career target, growing numbers are mapping structured pathways toward competitive civil examinations, technical diplomas, and specialized clerical skills such as shorthand and high-speed transcription. Yet ambition alone rarely survives weak daily systems. Most aspirants stumble not because the syllabus is insurmountable, but because they confuse passive reading with measurable output. Practicing dictation without auditing omitted words, or solving reasoning questions without tracking time per item, creates an illusion of preparation that collapses inside an examination hall. The real advantage belongs to disciplined learners who treat every weekday like a scheduled office shift, balancing theory, timed typing drills, and honest error registers. Access to low-cost digital tools has narrowed the gap between metropolitan coaching centres and district towns like Pathsala. Ultimately, consistency over eighteen to twenty-four months outperforms short bursts of last-minute intensity every single time."}, {"id": "lg-01", "title": "Legal: Principles of Natural Justice in Service Matters", "category": "Legal", "source": "Administrative Law Practice", "targetWpm": 100, "wordCount": 156, "difficulty": "Advanced", "text": "The doctrine of natural justice forms the cornerstone of fair administrative adjudication in Indian service jurisprudence. In essence, it rests upon two settled principles: no person shall be a judge in his own cause, and no adverse order affecting civil consequences shall be passed without affording a reasonable opportunity of being heard. Tribunals and competent disciplinary authorities are therefore required to communicate specific articles of charge along with relied-upon documents well before recording findings. A mechanical repetition of allegations or an unreasoned conclusion cannot withstand judicial scrutiny under writ jurisdiction. However, courts have equally clarified that natural justice is not an inflexible straitjacket designed to reward deliberate non-cooperation. Where a delinquent official repeatedly refuses to participate in proceedings despite valid notice served at the recorded address, the inquiry officer may proceed ex parte in accordance with statutory rules. Fairness demands transparency, proportionality, and timely disposal so that both institutional discipline and individual dignity remain properly safeguarded."}, {"id": "ad-01", "title": "Administrative: Office Memorandum on File Disposal & Records", "category": "Administrative", "source": "Secretariat Office Memorandum", "targetWpm": 90, "wordCount": 148, "difficulty": "Standard", "text": "Subject: Timely disposal of parliamentary assurances, public grievances, and routine correspondence. All Section Officers and Branch Heads are hereby instructed to ensure that incoming references marked Immediate or Priority are diarized on the same working day and placed before the Under Secretary within twenty-four hours of receipt. Pending files older than thirty days must be entered in the weekly arrear statement without omission, specifying the exact stage of examination and the reason for delay. Stenographers attached to senior officers shall maintain accurate dictation logs noting date, subject heading, target completion time, and date of issue of final fair copy. During inspection by the vigilance and establishment wings, physical registers and electronic movement logs must tally in all respects. Heads of Divisions are requested to circulate these instructions strictly among all clerical and secretarial staff for immediate compliance, with effect from the first working day of the next month."}, {"id": "ad-02", "title": "Administrative: District Monsoon Preparedness Directive (Assam)", "category": "Administrative", "source": "District Administration Circular", "targetWpm": 80, "wordCount": 135, "difficulty": "Moderate", "text": "In view of the forthcoming monsoon season, the District Disaster Management Authority directs all circle offices, revenue officials, and municipal committees to complete pre-flood readiness checks immediately. Priority shall be accorded to clearing roadside drainage channels, inspecting vulnerable river embankments, and verifying stock registers for essential medicines, drinking water purification tablets, and dry rations at designated relief shelters. Communication rosters containing updated telephone numbers of junior engineers, medical officers, and control room staff must be displayed prominently in every block headquarters. Village defence committees and local volunteers are to be briefed regarding early warning dissemination so that families residing in low-lying pockets receive timely advisories. A consolidated compliance report certified by the Circle Officer concerned shall be submitted to the Deputy Commissioner office every Friday afternoon until further orders are issued by the State headquarters."}];
+  </script>
+  <script>
+/* SSC Stenographer Hub — Shared Local State & Utilities */
+(function () {
+  const KEYS = {
+    examLock: "ssc_steno_exam_lock",
+    daily: "ssc_steno_daily_tasks",
+    streak: "ssc_steno_streak",
+    history: "ssc_steno_history",
+    missedWords: "ssc_steno_missed_words",
+    roadmap: "ssc_steno_roadmap",
+    typingStats: "ssc_steno_typing_stats",
+    weeklyLogs: "ssc_steno_weekly_logs",
+    config: "ssc_steno_config"
+  };
+
+  const DAILY_BLOCKS = [
+    { id: "theory", label: "Theory / Strokes", defaultMin: 40 },
+    { id: "typing", label: "Touch Typing", defaultMin: 30 },
+    { id: "dictation", label: "Dictation", defaultMin: 35 },
+    { id: "transcription", label: "Transcription", defaultMin: 45 },
+    { id: "cbt", label: "CBT / GK", defaultMin: 60 },
+    { id: "audit", label: "Error Audit", defaultMin: 30 }
+  ];
+
+  const DEFAULT_CONFIG = {
+    candidateName: "Grade C Aspirant",
+    category: "UR",
+    dailyTargetMin: 240,
+    targetWpm: 100,
+    targetCbt: 155
+  };
+
+  function getTodayISO() {
+    const d = new Date();
+    const yr = d.getFullYear();
+    const mo = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${yr}-${mo}-${day}`;
+  }
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed === null ? fallback : parsed;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg, variant) {
+    let el = document.getElementById("hub-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "hub-toast";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = "is-visible" + (variant ? " is-" + variant : "");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.className = "";
+    }, 3200);
+  }
+
+  function getConfig() {
+    return Object.assign({}, DEFAULT_CONFIG, loadJSON(KEYS.config, {}));
+  }
+
+  function saveConfig(partial) {
+    const next = Object.assign(getConfig(), partial);
+    saveJSON(KEYS.config, next);
+    return next;
+  }
+
+  function getExamLock() {
+    return loadJSON(KEYS.examLock, true) === true;
+  }
+
+  function setExamLock(on) {
+    saveJSON(KEYS.examLock, Boolean(on));
+    applyExamLockUI();
+    return Boolean(on);
+  }
+
+  function applyExamLockUI() {
+    const locked = getExamLock();
+    document.body.classList.toggle("exam-lock-on", locked);
+    const btn = document.getElementById("exam-lock-btn");
+    if (btn) {
+      btn.classList.toggle("is-on", locked);
+      btn.textContent = locked ? "EXAM LOCK: ON" : "EXAM LOCK: OFF";
+      btn.setAttribute("aria-pressed", String(locked));
+    }
+  }
+
+  function getDailyState() {
+    const today = getTodayISO();
+    const saved = loadJSON(KEYS.daily, null);
+    if (!saved || saved.date !== today) {
+      return {
+        date: today,
+        minutes: { theory: 0, typing: 0, dictation: 0, transcription: 0, cbt: 0, audit: 0 },
+        done: { theory: false, typing: false, dictation: false, transcription: false, cbt: false, audit: false }
+      };
+    }
+    return saved;
+  }
+
+  function saveDailyState(state) {
+    state.date = state.date || getTodayISO();
+    saveJSON(KEYS.daily, state);
+    updateStreakFromDaily(state);
+    return state;
+  }
+
+  function addDailyMinutes(blockId, mins) {
+    const state = getDailyState();
+    const current = Number(state.minutes[blockId] || 0);
+    state.minutes[blockId] = Math.max(0, Math.round(current + mins));
+    if (state.minutes[blockId] > 0) state.done[blockId] = true;
+    return saveDailyState(state);
+  }
+
+  function getStreak() {
+    return loadJSON(KEYS.streak, { count: 0, lastQualifiedDate: null });
+  }
+
+  function daysBetweenISO(a, b) {
+    const d1 = new Date(a + "T00:00:00");
+    const d2 = new Date(b + "T00:00:00");
+    return Math.round((d2 - d1) / 86400000);
+  }
+
+  function updateStreakFromDaily(state) {
+    const cfg = getConfig();
+    const totalMin = DAILY_BLOCKS.reduce((acc, b) => acc + Number(state.minutes[b.id] || 0), 0);
+    const threshold = Math.max(30, Math.round(cfg.dailyTargetMin * 0.5));
+    const streak = getStreak();
+    if (totalMin >= threshold) {
+      if (streak.lastQualifiedDate === state.date) {
+        return streak;
+      }
+      if (streak.lastQualifiedDate && daysBetweenISO(streak.lastQualifiedDate, state.date) === 1) {
+        streak.count = (streak.count || 0) + 1;
+      } else {
+        streak.count = 1;
+      }
+      streak.lastQualifiedDate = state.date;
+      saveJSON(KEYS.streak, streak);
+    }
+    return streak;
+  }
+
+  function getDailySummary() {
+    const cfg = getConfig();
+    const state = getDailyState();
+    const totalMinutes = DAILY_BLOCKS.reduce((acc, b) => acc + Number(state.minutes[b.id] || 0), 0);
+    const completedBlocks = DAILY_BLOCKS.filter((b) => Boolean(state.done[b.id])).length;
+    const pct = Math.min(100, Math.round((totalMinutes / Math.max(1, cfg.dailyTargetMin)) * 100));
+    const streak = getStreak();
+    return {
+      date: state.date,
+      totalMinutes,
+      targetMinutes: cfg.dailyTargetMin,
+      completedBlocks,
+      totalBlocks: DAILY_BLOCKS.length,
+      pct,
+      streak: streak.count || 0,
+      state
+    };
+  }
+
+  function getHistory() {
+    return loadJSON(KEYS.history, []);
+  }
+
+  function addHistoryEntry(entry) {
+    const list = getHistory();
+    list.unshift(entry);
+    saveJSON(KEYS.history, list.slice(0, 100));
+    return list;
+  }
+
+  function getMissedWords() {
+    return loadJSON(KEYS.missedWords, []);
+  }
+
+  function recordMissedWords(words, source) {
+    if (!Array.isArray(words) || words.length === 0) return getMissedWords();
+    const list = getMissedWords();
+    const map = new Map();
+    list.forEach((item) => map.set(item.word.toLowerCase(), item));
+    const today = getTodayISO();
+    words.forEach((raw) => {
+      const cleaned = String(raw || "").trim().replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+      if (!cleaned || cleaned.length < 2) return;
+      const key = cleaned.toLowerCase();
+      if (map.has(key)) {
+        const existing = map.get(key);
+        existing.count += 1;
+        existing.lastSeen = today;
+      } else {
+        map.set(key, { word: cleaned, count: 1, lastSeen: today, source: source || "simulator" });
+      }
+    });
+    const updated = Array.from(map.values()).sort((a, b) => b.count - a.count).slice(0, 150);
+    saveJSON(KEYS.missedWords, updated);
+    return updated;
+  }
+
+  function clearMissedWords() {
+    saveJSON(KEYS.missedWords, []);
+  }
+
+  function getRoadmapState() {
+    return loadJSON(KEYS.roadmap, {});
+  }
+
+  function saveRoadmapState(state) {
+    saveJSON(KEYS.roadmap, state);
+  }
+
+  function getTypingStats() {
+    return loadJSON(KEYS.typingStats, { keyMisses: {}, lastWpm: 0, lastAccuracy: 0, sessions: 0 });
+  }
+
+  function saveTypingStats(stats) {
+    saveJSON(KEYS.typingStats, stats);
+  }
+
+  function getWeeklyLogs() {
+    return loadJSON(KEYS.weeklyLogs, []);
+  }
+
+  function saveWeeklyLogs(logs) {
+    saveJSON(KEYS.weeklyLogs, logs);
+  }
+
+  function computeReadinessScore() {
+    const roadmap = getRoadmapState();
+    const totalRoadmapItems = 32;
+    const roadmapDone = Object.values(roadmap).filter(Boolean).length;
+    const roadmapPct = Math.min(1, roadmapDone / totalRoadmapItems);
+
+    const history = getHistory();
+    let simScore = 0;
+    if (history.length > 0) {
+      const latest = history[0];
+      const accOk = latest.errorPct <= (latest.category === "UR" ? 5 : 7) ? 1 : Math.max(0, 1 - (latest.errorPct - 5) / 15);
+      const wpmRatio = Math.min(1, (latest.dictationWpm || 80) / 100);
+      simScore = accOk * 0.65 + wpmRatio * 0.35;
+    }
+
+    const typing = getTypingStats();
+    const typingScore = typing.lastWpm ? Math.min(1, typing.lastWpm / 45) * 0.5 + Math.min(1, typing.lastAccuracy / 98) * 0.5 : 0;
+
+    const daily = getDailySummary();
+    const habitScore = Math.min(1, daily.streak / 14) * 0.5 + Math.min(1, daily.pct / 100) * 0.5;
+
+    return Math.round((roadmapPct * 0.35 + simScore * 0.35 + typingScore * 0.15 + habitScore * 0.15) * 100);
+  }
+
+  function initPortalChrome() {
+    applyExamLockUI();
+    const btn = document.getElementById("exam-lock-btn");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = setExamLock(!getExamLock());
+        showToast(next ? "Exam Lock enabled: paste & autocomplete disabled." : "Exam Lock disabled.", next ? "warn" : "");
+      });
+    }
+    const unlockInline = document.getElementById("banner-unlock-btn");
+    if (unlockInline) {
+      unlockInline.addEventListener("click", () => {
+        setExamLock(false);
+        showToast("Exam Lock disabled.");
+      });
+    }
+  }
+
+  window.StenoHub = {
+    KEYS,
+    DAILY_BLOCKS,
+    getTodayISO,
+    loadJSON,
+    saveJSON,
+    escapeHtml,
+    showToast,
+    getConfig,
+    saveConfig,
+    getExamLock,
+    setExamLock,
+    applyExamLockUI,
+    getDailyState,
+    saveDailyState,
+    addDailyMinutes,
+    getStreak,
+    getDailySummary,
+    getHistory,
+    addHistoryEntry,
+    getMissedWords,
+    recordMissedWords,
+    clearMissedWords,
+    getRoadmapState,
+    saveRoadmapState,
+    getTypingStats,
+    saveTypingStats,
+    getWeeklyLogs,
+    saveWeeklyLogs,
+    computeReadinessScore,
+    initPortalChrome
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPortalChrome);
+  } else {
+    initPortalChrome();
+  }
+})();
+
+  </script>
+  <script>
+(function () {
+      const H = window.StenoHub;
+
+      function renderHome() {
+        const cfg = H.getConfig();
+        const catSelect = document.getElementById("home-category");
+        catSelect.value = cfg.category;
+        document.getElementById("meta-err-limit").textContent =
+          cfg.category === "UR" ? "UR <= 5.0%" : cfg.category + " <= 7.0%";
+
+        document.getElementById("daily-target-input").value = cfg.dailyTargetMin;
+
+        const summary = H.getDailySummary();
+        document.getElementById("meter-date-badge").textContent = summary.date;
+        document.getElementById("meter-streak-badge").textContent = "STREAK: " + summary.streak + " DAY" + (summary.streak === 1 ? "" : "S");
+        document.getElementById("kpi-min-done").textContent = summary.totalMinutes + " / " + summary.targetMinutes;
+        document.getElementById("kpi-min-pct").textContent = summary.pct + "% of daily target";
+        document.getElementById("kpi-blocks-done").textContent = summary.completedBlocks + " / " + summary.totalBlocks;
+        document.getElementById("kpi-streak").textContent = summary.streak + " d";
+
+        const dailyFill = document.getElementById("daily-meter-fill");
+        dailyFill.style.width = summary.pct + "%";
+        dailyFill.className = "meter-fill " + (summary.pct >= 100 ? "green" : summary.pct >= 50 ? "" : "amber");
+        document.getElementById("daily-bar-label").textContent =
+          summary.totalMinutes + " min / " + summary.targetMinutes + " min (" + summary.pct + "%)";
+
+        const readiness = H.computeReadinessScore();
+        document.getElementById("kpi-readiness").textContent = readiness + "%";
+        document.getElementById("readiness-bar-label").textContent = readiness + "%";
+        document.getElementById("readiness-meter-fill").style.width = readiness + "%";
+
+        const missedCount = H.getMissedWords().length;
+        document.getElementById("missed-queue-link").textContent = "Missed Words Queue: " + missedCount;
+
+        const typing = H.getTypingStats();
+        document.getElementById("typing-status-badge").textContent = (typing.lastWpm || 0) + " WPM";
+
+        const roadmapDone = Object.values(H.getRoadmapState()).filter(Boolean).length;
+        document.getElementById("roadmap-status-badge").textContent = roadmapDone + " / 32";
+
+        const history = H.getHistory();
+        const simBadge = document.getElementById("sim-status-badge");
+        if (history.length > 0) {
+          simBadge.textContent = history[0].passed ? "LAST: PASS" : "LAST: FAIL";
+          simBadge.className = "badge " + (history[0].passed ? "badge-pass" : "badge-fail");
+        } else {
+          simBadge.textContent = "READY";
+          simBadge.className = "badge";
+        }
+
+        const tbody = document.getElementById("recent-attempts-body");
+        if (history.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-muted">No skill-test evaluations recorded yet. Run a timed dictation in the Simulator to populate this log.</td></tr>';
+        } else {
+          tbody.innerHTML = history.slice(0, 5).map((item) => {
+            const cls = item.passed ? "badge-pass" : "badge-fail";
+            return `<tr>
+              <td class="mono">${H.escapeHtml(item.date)}</td>
+              <td>${H.escapeHtml(item.title)}</td>
+              <td class="mono">${H.escapeHtml(item.dictationWpm)}</td>
+              <td class="mono">${H.escapeHtml(item.typedWpm)}</td>
+              <td class="mono">${H.escapeHtml(item.category)}</td>
+              <td class="mono">${Number(item.errorPct).toFixed(2)}%</td>
+              <td><span class="badge ${cls}">${item.passed ? "PASS" : "FAIL"}</span></td>
+            </tr>`;
+          }).join("");
+        }
+      }
+
+      document.getElementById("home-category").addEventListener("change", (e) => {
+        H.saveConfig({ category: e.target.value });
+        window.StenoRefreshHome = renderHome;
+      renderHome();
+        H.showToast("Category updated to " + e.target.value);
+      });
+
+      document.getElementById("save-target-btn").addEventListener("click", () => {
+        const val = parseInt(document.getElementById("daily-target-input").value, 10);
+        if (!Number.isFinite(val) || val < 30 || val > 720) {
+          H.showToast("Enter a target between 30 and 720 minutes.", "error");
+          return;
+        }
+        H.saveConfig({ dailyTargetMin: val });
+        window.StenoRefreshHome = renderHome;
+      renderHome();
+        H.showToast("Daily target updated to " + val + " min.");
+      });
+
+      let sheetMode = "preview";
+      const sheetBase = "https://docs.google.com/spreadsheets/d/1JFry3BBSt4EmTqDXSZA5NnL_Gtk96SkIeWEcfpAbUec/";
+      document.getElementById("toggle-sheet-mode").addEventListener("click", (e) => {
+        sheetMode = sheetMode === "preview" ? "edit" : "preview";
+        document.getElementById("tracker-iframe").src = sheetBase + sheetMode;
+        e.target.textContent = sheetMode === "preview" ? "Switch to Edit View" : "Switch to Preview Mode";
+      });
+
+      window.StenoRefreshHome = renderHome;
+      renderHome();
+    })();
+  </script>
+  <script>
+(function () {
+      const H = window.StenoHub;
+
+      const INLINE_FALLBACK_PASSAGES = [
+        {
+          id: "kc-fallback",
+          title: "Parliamentary Matter: Rural Infrastructure & Accountability",
+          category: "Kailash Chandra",
+          targetWpm: 100,
+          wordCount: 95,
+          text: "Sir, I rise to support the motion placed before this House regarding the urgent strengthening of rural infrastructure across the eastern and north-eastern States. For decades, hon. Members have repeatedly pointed out that agricultural productivity cannot grow in isolation from reliable road connectivity, cold storage facilities, and uninterrupted power supply. It is not merely a matter of sanctioning funds under the annual budget; what matters equally is timely execution, transparent monitoring, and strict accountability at the district level. Wherever local Panchayats and block offices have been actively consulted, the outcomes have been remarkably encouraging."
+        }
+      ];
+
+      let allPassages = [];
+      let activePassage = INLINE_FALLBACK_PASSAGES[0];
+      let passageWords = [];
+
+      // Audio state
+      let audioCtx = null;
+      let speechVoices = [];
+      let selectedVoiceURI = "";
+      let lastAudioError = "None";
+      let dictationActive = false;
+      let dictationPaused = false;
+      let activeEngineUsed = "idle";
+      let ttsChunks = [];
+      let ttsChunkIndex = 0;
+      let ttsWatchdogTimer = null;
+      let ttsGapTimer = null;
+      let spokenWordOffset = 0;
+      let metroTimer = null;
+      let metroIndex = 0;
+      let localAudioUrl = null;
+
+      // Exam timer state
+      let timerTotalSec = 40 * 60;
+      let timerRemainingSec = 40 * 60;
+      let timerInterval = null;
+      let timerRunning = false;
+      let finalMinuteWarned = false;
+      let lastMissedWords = [];
+
+      function getAudioContext() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playBeep(freq, durationMs, gainVal) {
+        const ctx = getAudioContext();
+        if (!ctx) return false;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq || 660;
+          gain.gain.value = gainVal || 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          const now = ctx.currentTime;
+          osc.start(now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (durationMs || 80) / 1000);
+          osc.stop(now + (durationMs || 80) / 1000 + 0.02);
+          return true;
+        } catch (e) {
+          lastAudioError = "Web Audio beep failed: " + e.message;
+          return false;
+        }
+      }
+
+      function splitWords(text) {
+        return String(text || "").trim().split(/\s+/).filter(Boolean);
+      }
+
+      function buildChunks(text) {
+        // Split cleanly at sentence boundaries; wrap long sentences into ~18-word chunks
+        const sentences = String(text || "").replace(/\s+/g, " ").trim().match(/[^.?!;]+[.?!;]?/g) || [text];
+        const chunks = [];
+        sentences.forEach((s) => {
+          const cleaned = s.trim();
+          if (!cleaned) return;
+          const ws = splitWords(cleaned);
+          if (ws.length <= 20) {
+            chunks.push(cleaned);
+          } else {
+            for (let i = 0; i < ws.length; i += 16) {
+              chunks.push(ws.slice(i, i + 16).join(" "));
+            }
+          }
+        });
+        return chunks;
+      }
+
+      function populateVoices() {
+        const sel = document.getElementById("voice-select");
+        if (!("speechSynthesis" in window)) {
+          sel.innerHTML = '<option value="">Web Speech API not supported</option>';
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices() || [];
+        speechVoices = voices;
+        if (voices.length === 0) {
+          sel.innerHTML = '<option value="">No TTS voices detected (use Tier 2/3)</option>';
+          return;
+        }
+
+        const score = (v) => {
+          const lang = (v.lang || "").toLowerCase();
+          if (lang.startsWith("en-in")) return 100;
+          if (lang.startsWith("en-gb")) return 85;
+          if (lang.startsWith("en-us")) return 75;
+          if (lang.startsWith("en")) return 60;
+          return 10;
+        };
+
+        const sorted = voices.slice().sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+        const prev = selectedVoiceURI || sel.value;
+        sel.innerHTML = sorted.map((v) => {
+          return `<option value="${H.escapeHtml(v.voiceURI)}">${H.escapeHtml(v.name)} (${H.escapeHtml(v.lang)})</option>`;
+        }).join("");
+
+        if (prev && sorted.some((v) => v.voiceURI === prev)) {
+          sel.value = prev;
+        } else if (sorted.length > 0) {
+          sel.value = sorted[0].voiceURI;
+          selectedVoiceURI = sorted[0].voiceURI;
+        }
+      }
+
+      function getChosenVoice() {
+        if (!speechVoices.length) return null;
+        return speechVoices.find((v) => v.voiceURI === document.getElementById("voice-select").value) || speechVoices[0];
+      }
+
+      function setEngineBadge(text, variant) {
+        const el = document.getElementById("engine-status-badge");
+        el.textContent = text;
+        el.className = "badge" + (variant ? " badge-" + variant : "");
+      }
+
+      function renderTeleprompter(activeIdx) {
+        const box = document.getElementById("teleprompter");
+        box.innerHTML = passageWords.map((w, i) => {
+          let cls = "tp-word";
+          if (i < activeIdx) cls += " done";
+          else if (i === activeIdx) cls += " active";
+          return `<span class="${cls}" id="tp-w-${i}">${H.escapeHtml(w)}</span>`;
+        }).join(" ");
+        box.classList.toggle("is-blind", document.getElementById("chk-blind").checked);
+        const cur = document.getElementById("tp-w-" + activeIdx);
+        if (cur && !document.getElementById("chk-blind").checked) {
+          cur.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function updateDictProgress(spoken, total, chunkIdx, chunkTotal) {
+        document.getElementById("spoken-count").textContent = Math.min(spoken, total);
+        document.getElementById("total-count").textContent = total;
+        document.getElementById("chunk-count").textContent = chunkIdx + " / " + chunkTotal;
+        const pct = total > 0 ? Math.min(100, Math.round((spoken / total) * 100)) : 0;
+        document.getElementById("dict-progress-fill").style.width = pct + "%";
+      }
+
+      function setTransportButtons(running, paused) {
+        document.getElementById("btn-dict-start").disabled = running && !paused;
+        document.getElementById("btn-dict-start").textContent = paused ? "Resume Dictation" : "Start Dictation";
+        document.getElementById("btn-dict-pause").disabled = !running || paused;
+        document.getElementById("btn-dict-stop").disabled = !running;
+      }
+
+      function stopAllAudio() {
+        dictationActive = false;
+        dictationPaused = false;
+        if (ttsWatchdogTimer) { clearInterval(ttsWatchdogTimer); ttsWatchdogTimer = null; }
+        if (ttsGapTimer) { clearTimeout(ttsGapTimer); ttsGapTimer = null; }
+        if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        const audioEl = document.getElementById("local-audio-el");
+        if (audioEl && !audioEl.paused) audioEl.pause();
+        setTransportButtons(false, false);
+        setEngineBadge("ENGINE: IDLE", "");
+      }
+
+      function startMetronome(startIdx) {
+        activeEngineUsed = "metronome";
+        const wpm = Number(document.getElementById("dict-wpm").value) || 100;
+        const intervalMs = Math.round(60000 / wpm);
+        metroIndex = typeof startIdx === "number" ? startIdx : 0;
+        dictationActive = true;
+        dictationPaused = false;
+        setEngineBadge("TIER 2: METRONOME " + wpm + " WPM", "warn");
+        setTransportButtons(true, false);
+
+        const step = () => {
+          if (!dictationActive || dictationPaused) return;
+          if (metroIndex >= passageWords.length) {
+            stopAllAudio();
+            playBeep(880, 220, 0.1);
+            H.showToast("Metronome dictation completed.");
+            return;
+          }
+          renderTeleprompter(metroIndex);
+          updateDictProgress(metroIndex + 1, passageWords.length, 1, 1);
+          // Accent every 10th word for crisp pacing
+          const isAccent = metroIndex % 10 === 0;
+          playBeep(isAccent ? 880 : 520, isAccent ? 65 : 38, isAccent ? 0.09 : 0.05);
+          metroIndex += 1;
+        };
+
+        step();
+        if (metroTimer) clearInterval(metroTimer);
+        metroTimer = setInterval(step, intervalMs);
+      }
+
+      function speakNextTtsChunk() {
+        if (!dictationActive || dictationPaused) return;
+        if (ttsChunkIndex >= ttsChunks.length) {
+          stopAllAudio();
+          playBeep(880, 220, 0.09);
+          H.showToast("TTS dictation completed.");
+          return;
+        }
+
+        const chunkText = ttsChunks[ttsChunkIndex];
+        const chunkWords = splitWords(chunkText).length;
+        const targetWpm = Number(document.getElementById("dict-wpm").value) || 100;
+        const rate = Math.max(0.55, Math.min(1.5, targetWpm / 135));
+        const utter = new SpeechSynthesisUtterance(chunkText);
+        const voice = getChosenVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        } else {
+          utter.lang = "en-IN";
+        }
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        renderTeleprompter(spokenWordOffset);
+        updateDictProgress(spokenWordOffset, passageWords.length, ttsChunkIndex + 1, ttsChunks.length);
+
+        const chunkStart = Date.now();
+        utter.onboundary = (ev) => {
+          if (ev.name === "word") {
+            const upTo = chunkText.slice(0, ev.charIndex).trim();
+            const relIdx = upTo ? splitWords(upTo).length : 0;
+            const globalIdx = Math.min(passageWords.length - 1, spokenWordOffset + relIdx);
+            renderTeleprompter(globalIdx);
+            updateDictProgress(globalIdx + 1, passageWords.length, ttsChunkIndex + 1, ttsChunks.length);
+          }
+        };
+
+        utter.onend = () => {
+          if (!dictationActive || dictationPaused) return;
+          spokenWordOffset += chunkWords;
+          ttsChunkIndex += 1;
+          updateDictProgress(spokenWordOffset, passageWords.length, Math.min(ttsChunkIndex, ttsChunks.length), ttsChunks.length);
+          // Insert pacing pause so overall speed tracks target WPM closely
+          const expectedMs = (chunkWords / targetWpm) * 60000;
+          const elapsedMs = Date.now() - chunkStart;
+          const gapMs = Math.max(180, Math.min(3500, Math.round(expectedMs - elapsedMs)));
+          ttsGapTimer = setTimeout(speakNextTtsChunk, gapMs);
+        };
+
+        utter.onerror = (ev) => {
+          lastAudioError = "SpeechSynthesis error: " + (ev.error || "unknown");
+          if (ev.error === "canceled" || ev.error === "interrupted") return;
+          const tier = document.getElementById("audio-tier").value;
+          if (tier === "auto") {
+            H.showToast("TTS unavailable (" + ev.error + "). Switching to Tier 2 Metronome.", "warn");
+            if (ttsWatchdogTimer) { clearInterval(ttsWatchdogTimer); ttsWatchdogTimer = null; }
+            startMetronome(spokenWordOffset);
+          } else {
+            stopAllAudio();
+            H.showToast("TTS error: " + lastAudioError, "error");
+          }
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          lastAudioError = "speak() threw: " + e.message;
+          startMetronome(spokenWordOffset);
+        }
+      }
+
+      function startTts() {
+        if (!("speechSynthesis" in window)) {
+          lastAudioError = "window.speechSynthesis not supported";
+          if (document.getElementById("audio-tier").value === "auto") {
+            H.showToast("Web Speech API missing. Falling back to Tier 2 Metronome.", "warn");
+            startMetronome(0);
+          } else {
+            H.showToast("Web Speech API is not supported in this browser.", "error");
+          }
+          return;
+        }
+        populateVoices();
+        if (speechVoices.length === 0 && document.getElementById("audio-tier").value === "auto") {
+          lastAudioError = "Zero TTS voices loaded in browser";
+          H.showToast("No TTS voices found. Auto-switching to Tier 2 Metronome.", "warn");
+          startMetronome(0);
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        ttsChunks = buildChunks(activePassage.text);
+        ttsChunkIndex = 0;
+        spokenWordOffset = 0;
+        activeEngineUsed = "tts";
+        dictationActive = true;
+        dictationPaused = false;
+        setEngineBadge("TIER 1: WEB SPEECH TTS", "pass");
+        setTransportButtons(true, false);
+
+        // Watchdog against Chromium 15s silent pause bug
+        if (ttsWatchdogTimer) clearInterval(ttsWatchdogTimer);
+        ttsWatchdogTimer = setInterval(() => {
+          if (dictationActive && !dictationPaused && window.speechSynthesis.speaking) {
+            try { window.speechSynthesis.resume(); } catch (e) {}
+          }
+        }, 4000);
+
+        speakNextTtsChunk();
+      }
+
+      function startDictation() {
+        if (dictationPaused) {
+          dictationPaused = false;
+          setTransportButtons(true, false);
+          if (activeEngineUsed === "tts") {
+            try { window.speechSynthesis.resume(); } catch (e) {}
+            setEngineBadge("TIER 1: WEB SPEECH TTS", "pass");
+          } else if (activeEngineUsed === "metronome") {
+            startMetronome(metroIndex);
+          } else if (activeEngineUsed === "file") {
+            document.getElementById("local-audio-el").play().catch(() => {});
+            setEngineBadge("TIER 3: LOCAL AUDIO", "info");
+          }
+          return;
+        }
+
+        const tier = document.getElementById("audio-tier").value;
+        if (tier === "metronome") {
+          startMetronome(0);
+        } else if (tier === "file") {
+          const el = document.getElementById("local-audio-el");
+          if (!el.src) {
+            H.showToast("Select a local MP3/WAV file first.", "error");
+            return;
+          }
+          el.playbackRate = Number(document.getElementById("audio-rate").value) || 1;
+          el.play().then(() => {
+            activeEngineUsed = "file";
+            dictationActive = true;
+            dictationPaused = false;
+            setEngineBadge("TIER 3: LOCAL AUDIO", "info");
+            setTransportButtons(true, false);
+          }).catch((e) => {
+            lastAudioError = "Local audio play error: " + e.message;
+            H.showToast(lastAudioError, "error");
+          });
+        } else {
+          startTts();
+        }
+      }
+
+      function pauseDictation() {
+        if (!dictationActive) return;
+        dictationPaused = true;
+        setTransportButtons(true, true);
+        if (activeEngineUsed === "tts") {
+          try { window.speechSynthesis.pause(); } catch (e) {}
+          setEngineBadge("TIER 1: PAUSED", "warn");
+        } else if (activeEngineUsed === "metronome") {
+          if (metroTimer) { clearInterval(metroTimer); metroTimer = null; }
+          setEngineBadge("TIER 2: PAUSED", "warn");
+        } else if (activeEngineUsed === "file") {
+          document.getElementById("local-audio-el").pause();
+          setEngineBadge("TIER 3: PAUSED", "warn");
+        }
+      }
+
+      function runAudioDiagnostic() {
+        populateVoices();
+        const hasTTS = "speechSynthesis" in window;
+        const hasCtx = Boolean(window.AudioContext || window.webkitAudioContext);
+        const beepOk = playBeep(740, 120, 0.08);
+        const enIn = speechVoices.filter((v) => (v.lang || "").toLowerCase().startsWith("en-in")).length;
+        const enGb = speechVoices.filter((v) => (v.lang || "").toLowerCase().startsWith("en-gb")).length;
+        const enUs = speechVoices.filter((v) => (v.lang || "").toLowerCase().startsWith("en-us")).length;
+        const lines = [
+          "Browser User-Agent : " + navigator.userAgent,
+          "Web Speech API     : " + (hasTTS ? "SUPPORTED" : "NOT SUPPORTED"),
+          "TTS Voices Loaded  : " + speechVoices.length + " (en-IN: " + enIn + ", en-GB: " + enGb + ", en-US: " + enUs + ")",
+          "Selected Voice     : " + (getChosenVoice() ? getChosenVoice().name + " [" + getChosenVoice().lang + "]" : "None"),
+          "Web Audio API      : " + (hasCtx ? "SUPPORTED" : "NOT SUPPORTED"),
+          "Test Beep Playback : " + (beepOk ? "OK (740 Hz tone triggered)" : "FAILED"),
+          "Local Audio File   : " + (document.getElementById("local-audio-el").src ? "LOADED" : "Not loaded"),
+          "Last Error Reason  : " + lastAudioError
+        ];
+        document.getElementById("audio-diag-box").textContent = lines.join("\n");
+        document.getElementById("audio-diag-wrap").style.display = "block";
+        if (hasTTS && speechVoices.length > 0) {
+          try {
+            window.speechSynthesis.cancel();
+            const testUtter = new SpeechSynthesisUtterance("Audio test ready for SSC Stenographer dictation.");
+            const v = getChosenVoice();
+            if (v) testUtter.voice = v;
+            testUtter.rate = 1.0;
+            window.speechSynthesis.speak(testUtter);
+          } catch (e) {
+            lastAudioError = e.message;
+          }
+        }
+      }
+
+      // Passages
+      function loadPassageObject(p) {
+        stopAllAudio();
+        activePassage = p;
+        passageWords = splitWords(p.text);
+        document.getElementById("passage-meta-badge").textContent = passageWords.length + " WORDS | " + (p.category || "Custom");
+        if (p.targetWpm) {
+          document.getElementById("dict-wpm").value = p.targetWpm;
+          document.getElementById("dict-wpm-val").textContent = p.targetWpm;
+        }
+        renderTeleprompter(-1);
+        updateDictProgress(0, passageWords.length, 0, buildChunks(p.text).length);
+      }
+
+      function populatePassageDropdown() {
+        const cat = document.getElementById("cat-filter").value;
+        const filtered = cat === "All" ? allPassages : allPassages.filter((p) => p.category === cat);
+        const sel = document.getElementById("passage-select");
+        sel.innerHTML = filtered.map((p) => {
+          return `<option value="${H.escapeHtml(p.id)}">[${H.escapeHtml(p.category)}] ${H.escapeHtml(p.title)} (${p.wordCount || splitWords(p.text).length}w, ${p.targetWpm || 100} WPM)</option>`;
+        }).join("");
+        if (filtered.length > 0) loadPassageObject(filtered[0]);
+      }
+
+      function initPassages() {
+        allPassages = window.SEEDED_PASSAGES || INLINE_FALLBACK_PASSAGES;
+        populatePassageDropdown();
+      }
+
+      // Timer
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+      }
+
+      function renderTimer() {
+        const box = document.getElementById("timer-display");
+        box.textContent = formatTime(timerRemainingSec);
+        const isWarn = timerRemainingSec > 0 && timerRemainingSec <= 60;
+        box.classList.toggle("warning", isWarn);
+        document.getElementById("timer-warning-badge").style.display = isWarn ? "inline-flex" : "none";
+        updateLiveEditorStats();
+      }
+
+      function setTimerMinutes(mins) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        finalMinuteWarned = false;
+        timerTotalSec = Math.max(60, Math.round(mins * 60));
+        timerRemainingSec = timerTotalSec;
+        document.getElementById("btn-timer-start").disabled = false;
+        document.getElementById("btn-timer-pause").disabled = true;
+        renderTimer();
+      }
+
+      function startTimer() {
+        if (timerRunning) return;
+        timerRunning = true;
+        document.getElementById("btn-timer-start").disabled = true;
+        document.getElementById("btn-timer-pause").disabled = false;
+        timerInterval = setInterval(() => {
+          timerRemainingSec -= 1;
+          if (timerRemainingSec === 60 && !finalMinuteWarned) {
+            finalMinuteWarned = true;
+            playBeep(920, 260, 0.12);
+            H.showToast("FINAL MINUTE WARNING: 01:00 remaining!", "warn");
+          }
+          if (timerRemainingSec <= 0) {
+            timerRemainingSec = 0;
+            clearInterval(timerInterval);
+            timerRunning = false;
+            playBeep(440, 450, 0.14);
+            document.getElementById("btn-timer-start").disabled = false;
+            document.getElementById("btn-timer-pause").disabled = true;
+            H.showToast("Time up! Click Evaluate Transcription.", "error");
+          }
+          renderTimer();
+        }, 1000);
+      }
+
+      function pauseTimer() {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById("btn-timer-start").disabled = false;
+        document.getElementById("btn-timer-pause").disabled = true;
+      }
+
+      function updateLiveEditorStats() {
+        const text = document.getElementById("transcript-editor").value;
+        const wc = splitWords(text).length;
+        document.getElementById("typed-word-count").textContent = wc;
+        const elapsedMin = Math.max(0.1, (timerTotalSec - timerRemainingSec) / 60);
+        const wpm = timerTotalSec > timerRemainingSec ? Math.round(wc / elapsedMin) : 0;
+        document.getElementById("live-typed-wpm").textContent = wpm;
+      }
+
+      // Word-level LCS alignment & Grade C Error Calculation
+      function normalizeToken(tok, strict) {
+        if (strict) return tok;
+        return tok.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "");
+      }
+
+      function evaluateTranscription() {
+        const refTokens = splitWords(activePassage.text);
+        const hypTokens = splitWords(document.getElementById("transcript-editor").value);
+        if (refTokens.length === 0) return;
+
+        const strict = document.getElementById("chk-strict-punct").checked;
+        const category = document.getElementById("eval-category").value;
+        const threshold = category === "UR" ? 5.0 : 7.0;
+
+        const refNorm = refTokens.map((t) => normalizeToken(t, false));
+        const hypNorm = hypTokens.map((t) => normalizeToken(t, false));
+
+        // Standard Levenshtein/DP edit alignment on word tokens
+        const m = refNorm.length;
+        const n = hypNorm.length;
+        const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = refNorm[i - 1] === hypNorm[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+
+        const ops = [];
+        let i = m, j = n;
+        while (i > 0 || j > 0) {
+          if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] && refNorm[i - 1] === hypNorm[j - 1]) {
+            ops.push({ type: "eq", ref: refTokens[i - 1], hyp: hypTokens[j - 1] });
+            i--; j--;
+          } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+            ops.push({ type: "sub", ref: refTokens[i - 1], hyp: hypTokens[j - 1] });
+            i--; j--;
+          } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+            ops.push({ type: "miss", ref: refTokens[i - 1], hyp: "" });
+            i--;
+          } else {
+            ops.push({ type: "extra", ref: "", hyp: hypTokens[j - 1] });
+            j--;
+          }
+        }
+        ops.reverse();
+
+        let fullMistakes = 0;
+        let halfMistakes = 0;
+        let missCount = 0;
+        let subCount = 0;
+        let extraCount = 0;
+        const missedList = [];
+
+        const htmlParts = ops.map((op) => {
+          if (op.type === "eq") {
+            if (strict && op.ref !== op.hyp) {
+              halfMistakes += 1;
+              return `<span class="diff-half" title="Case/punctuation mismatch">${H.escapeHtml(op.hyp)} &rarr; ${H.escapeHtml(op.ref)}</span>`;
+            }
+            return `<span class="diff-ok">${H.escapeHtml(op.ref)}</span>`;
+          }
+          if (op.type === "miss") {
+            fullMistakes += 1;
+            missCount += 1;
+            missedList.push(op.ref);
+            return `<span class="diff-miss" title="Omitted">${H.escapeHtml(op.ref)}</span>`;
+          }
+          if (op.type === "sub") {
+            // Check minor punctuation/case difference as half mistake if words match otherwise
+            const rLow = op.ref.toLowerCase().replace(/[^a-z0-9]/g, "");
+            const hLow = op.hyp.toLowerCase().replace(/[^a-z0-9]/g, "");
+            if (rLow === hLow && rLow.length > 0) {
+              halfMistakes += 1;
+              return `<span class="diff-half" title="Minor case/punct">${H.escapeHtml(op.hyp)} &rarr; ${H.escapeHtml(op.ref)}</span>`;
+            }
+            fullMistakes += 1;
+            subCount += 1;
+            missedList.push(op.ref);
+            return `<span class="diff-sub" title="Substituted">${H.escapeHtml(op.hyp)} &rarr; ${H.escapeHtml(op.ref)}</span>`;
+          }
+          fullMistakes += 1;
+          extraCount += 1;
+          return `<span class="diff-extra" title="Extra word">+${H.escapeHtml(op.hyp)}</span>`;
+        });
+
+        const weighted = fullMistakes + 0.5 * halfMistakes;
+        const errorPct = (weighted / m) * 100;
+        const passed = errorPct <= threshold;
+
+        const elapsedMin = Math.max(0.25, (timerTotalSec - timerRemainingSec) / 60);
+        const typedWpm = Math.round(n / elapsedMin);
+        const dictWpm = Number(document.getElementById("dict-wpm").value) || 100;
+
+        lastMissedWords = missedList;
+        if (missedList.length > 0) {
+          H.recordMissedWords(missedList, activePassage.title);
+        }
+
+        document.getElementById("audit-panel").style.display = "block";
+        document.getElementById("res-error-pct").textContent = errorPct.toFixed(2) + "%";
+        document.getElementById("res-threshold").textContent = "Allowed (" + category + "): <= " + threshold.toFixed(2) + "%";
+        document.getElementById("res-mistakes").textContent = fullMistakes + " / " + halfMistakes;
+        document.getElementById("res-weighted").textContent = weighted.toFixed(1);
+        document.getElementById("res-breakdown").textContent = missCount + " / " + subCount + " / " + extraCount;
+        document.getElementById("res-ref-words").textContent = m;
+        document.getElementById("res-typed-wpm").textContent = typedWpm + " WPM";
+        document.getElementById("res-dict-wpm").textContent = dictWpm + " WPM";
+
+        const badge = document.getElementById("eval-verdict-badge");
+        badge.textContent = passed ? "PASS (" + category + ")" : "FAIL (" + category + ")";
+        badge.className = "badge " + (passed ? "badge-pass" : "badge-fail");
+
+        document.getElementById("diff-view").innerHTML = htmlParts.join(" ");
+
+        H.addHistoryEntry({
+          id: Date.now(),
+          date: H.getTodayISO(),
+          title: activePassage.title,
+          refWords: m,
+          dictationWpm: dictWpm,
+          typedWpm,
+          category,
+          fullMistakes,
+          halfMistakes,
+          errorPct: Number(errorPct.toFixed(2)),
+          passed
+        });
+        H.addDailyMinutes("transcription", Math.max(5, Math.round(elapsedMin)));
+        renderHistory();
+        H.showToast(passed ? "Evaluation saved: PASS (" + errorPct.toFixed(2) + "%)" : "Evaluation saved: FAIL (" + errorPct.toFixed(2) + "%)", passed ? "" : "warn");
+        document.getElementById("audit-panel").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function renderHistory() {
+        const list = H.getHistory();
+        const tbody = document.getElementById("history-tbody");
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="10" class="text-muted">No evaluations saved yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((item, idx) => {
+          return `<tr>
+            <td class="mono">${H.escapeHtml(item.date)}</td>
+            <td>${H.escapeHtml(item.title)}</td>
+            <td class="mono">${H.escapeHtml(item.refWords)}</td>
+            <td class="mono">${H.escapeHtml(item.dictationWpm)}</td>
+            <td class="mono">${H.escapeHtml(item.typedWpm)}</td>
+            <td class="mono">${H.escapeHtml(item.category)}</td>
+            <td class="mono">${H.escapeHtml(item.fullMistakes)} / ${H.escapeHtml(item.halfMistakes)}</td>
+            <td class="mono">${Number(item.errorPct).toFixed(2)}%</td>
+            <td><span class="badge ${item.passed ? "badge-pass" : "badge-fail"}">${item.passed ? "PASS" : "FAIL"}</span></td>
+            <td class="no-print"><button class="btn btn-sm btn-del-hist" data-idx="${idx}" type="button">Del</button></td>
+          </tr>`;
+        }).join("");
+
+        tbody.querySelectorAll(".btn-del-hist").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            const current = H.getHistory();
+            current.splice(idx, 1);
+            H.saveJSON(H.KEYS.history, current);
+            renderHistory();
+          });
+        });
+      }
+
+      // Wire events
+      document.getElementById("cat-filter").addEventListener("change", populatePassageDropdown);
+      document.getElementById("btn-load-selected").addEventListener("click", () => {
+        const id = document.getElementById("passage-select").value;
+        const found = allPassages.find((p) => p.id === id);
+        if (found) loadPassageObject(found);
+      });
+      document.getElementById("passage-select").addEventListener("change", () => {
+        const id = document.getElementById("passage-select").value;
+        const found = allPassages.find((p) => p.id === id);
+        if (found) loadPassageObject(found);
+      });
+
+      document.getElementById("btn-toggle-custom").addEventListener("click", () => {
+        const el = document.getElementById("custom-passage-wrap");
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      });
+
+      document.getElementById("btn-apply-custom").addEventListener("click", () => {
+        const text = document.getElementById("custom-passage-text").value.trim();
+        if (splitWords(text).length < 5) {
+          H.showToast("Paste at least 5 words for custom dictation.", "error");
+          return;
+        }
+        const title = document.getElementById("custom-passage-title").value.trim() || "Custom Passage";
+        loadPassageObject({ id: "custom", title, category: "Custom", targetWpm: Number(document.getElementById("dict-wpm").value), text });
+        H.showToast("Custom passage loaded.");
+      });
+
+      document.getElementById("audio-tier").addEventListener("change", (e) => {
+        stopAllAudio();
+        document.getElementById("local-audio-panel").style.display = e.target.value === "file" ? "block" : "none";
+      });
+
+      document.getElementById("dict-wpm").addEventListener("input", (e) => {
+        document.getElementById("dict-wpm-val").textContent = e.target.value;
+        if (dictationActive && !dictationPaused && activeEngineUsed === "metronome") {
+          startMetronome(metroIndex);
+        }
+      });
+
+      document.getElementById("voice-select").addEventListener("change", (e) => {
+        selectedVoiceURI = e.target.value;
+      });
+
+      document.getElementById("chk-blind").addEventListener("change", () => {
+        document.getElementById("teleprompter").classList.toggle("is-blind", document.getElementById("chk-blind").checked);
+      });
+
+      document.getElementById("btn-reveal-text").addEventListener("click", () => {
+        const chk = document.getElementById("chk-blind");
+        chk.checked = !chk.checked;
+        document.getElementById("teleprompter").classList.toggle("is-blind", chk.checked);
+      });
+
+      document.getElementById("local-audio-file").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (localAudioUrl) URL.revokeObjectURL(localAudioUrl);
+        localAudioUrl = URL.createObjectURL(file);
+        const audioEl = document.getElementById("local-audio-el");
+        audioEl.src = localAudioUrl;
+        audioEl.playbackRate = Number(document.getElementById("audio-rate").value) || 1;
+        document.getElementById("local-audio-name").textContent = file.name;
+        H.showToast("Loaded local audio: " + file.name);
+      });
+
+      document.getElementById("audio-rate").addEventListener("change", (e) => {
+        document.getElementById("local-audio-el").playbackRate = Number(e.target.value) || 1;
+      });
+
+      document.getElementById("btn-dict-start").addEventListener("click", startDictation);
+      document.getElementById("btn-dict-pause").addEventListener("click", pauseDictation);
+      document.getElementById("btn-dict-stop").addEventListener("click", stopAllAudio);
+      document.getElementById("btn-test-audio").addEventListener("click", runAudioDiagnostic);
+      document.getElementById("btn-close-diag").addEventListener("click", () => {
+        document.getElementById("audio-diag-wrap").style.display = "none";
+      });
+
+      document.querySelectorAll(".preset-timer").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mins = Number(btn.getAttribute("data-min"));
+          document.getElementById("custom-timer-min").value = mins;
+          setTimerMinutes(mins);
+        });
+      });
+
+      document.getElementById("btn-set-custom-timer").addEventListener("click", () => {
+        const mins = Number(document.getElementById("custom-timer-min").value);
+        if (Number.isFinite(mins) && mins >= 1 && mins <= 120) setTimerMinutes(mins);
+      });
+
+      document.getElementById("btn-timer-start").addEventListener("click", startTimer);
+      document.getElementById("btn-timer-pause").addEventListener("click", pauseTimer);
+      document.getElementById("btn-timer-reset").addEventListener("click", () => setTimerMinutes(timerTotalSec / 60));
+
+      const editor = document.getElementById("transcript-editor");
+      editor.addEventListener("input", updateLiveEditorStats);
+      ["paste", "copy", "cut", "drop"].forEach((evt) => {
+        editor.addEventListener(evt, (e) => {
+          if (H.getExamLock()) {
+            e.preventDefault();
+            H.showToast("Blocked (" + evt + ") — Exam Lock is ON.", "warn");
+          }
+        });
+      });
+
+      document.getElementById("btn-clear-editor").addEventListener("click", () => {
+        editor.value = "";
+        updateLiveEditorStats();
+      });
+
+      document.getElementById("btn-evaluate").addEventListener("click", evaluateTranscription);
+      document.getElementById("btn-practice-missed").addEventListener("click", () => {
+        window.StenoSwitchTab("typing", "missed");
+      });
+
+      document.getElementById("btn-export-history").addEventListener("click", () => {
+        const list = H.getHistory();
+        if (!list.length) {
+          H.showToast("No history rows to export.", "warn");
+          return;
+        }
+        const headers = ["Date", "Passage", "RefWords", "DictationWPM", "TypedWPM", "Category", "FullMistakes", "HalfMistakes", "ErrorPct", "Result"];
+        const rows = list.map((i) => [i.date, '"' + String(i.title).replace(/"/g, '""') + '"', i.refWords, i.dictationWpm, i.typedWpm, i.category, i.fullMistakes, i.halfMistakes, i.errorPct, i.passed ? "PASS" : "FAIL"].join(","));
+        const blob = new Blob([[headers.join(",")].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ssc-steno-history.csv";
+        a.click();
+      });
+
+      document.getElementById("btn-clear-history").addEventListener("click", () => {
+        H.saveJSON(H.KEYS.history, []);
+        renderHistory();
+        H.showToast("Simulator history cleared.");
+      });
+
+      // Init
+      document.getElementById("eval-category").value = H.getConfig().category;
+      if ("speechSynthesis" in window) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+        setTimeout(populateVoices, 500);
+        setTimeout(populateVoices, 1500);
+      }
+      initPassages();
+      renderTimer();
+      renderHistory();
+    })();
+  </script>
+  <script>
+(function () {
+      const H = window.StenoHub;
+
+      const DRILLS = {
+        home: {
+          title: "Home Row Drill",
+          text: "asdf jkl; asdf jkl; fjdk slaj ghfj dksla; fall sad lad ask flask glad dash hall half jazz"
+        },
+        top: {
+          title: "Top Row Drill",
+          text: "qwer tyui opqw erty uiop quit pure wire trip power write quiet route port poetry report"
+        },
+        bottom: {
+          title: "Bottom Row Drill",
+          text: "zxcv bnm, ./zx cvbn m,./ calm zoom move back zone exam main next vein cabin, civic, zero."
+        },
+        punct: {
+          title: "Punctuation & Numbers Drill",
+          text: "Section 12(3), Act 1956: 100 WPM at 95.5% accuracy; deadline 31/12/2026 - Rs. 4,500/- (ref. No. 18/2026)."
+        },
+        ssc: {
+          title: "SSC Parliamentary & Official Vocabulary",
+          text: "consequently notwithstanding honourable administrative appropriation parliamentary implementation jurisdiction accountability representation adjournment supplementary ordinance constitutional expenditure"
+        }
+      };
+
+      const KB_ROWS = [
+        [
+          { k: "`", z: "lp" }, { k: "1", z: "lp" }, { k: "2", z: "lr" }, { k: "3", z: "lm" },
+          { k: "4", z: "li" }, { k: "5", z: "li" }, { k: "6", z: "ri" }, { k: "7", z: "ri" },
+          { k: "8", z: "rm" }, { k: "9", z: "rr" }, { k: "0", z: "rp" }, { k: "-", z: "rp" },
+          { k: "=", z: "rp" }, { k: "BACK", label: "Backspace", z: "rp", w: "wide-175" }
+        ],
+        [
+          { k: "TAB", label: "Tab", z: "lp", w: "wide-15" },
+          { k: "q", z: "lp" }, { k: "w", z: "lr" }, { k: "e", z: "lm" }, { k: "r", z: "li" }, { k: "t", z: "li" },
+          { k: "y", z: "ri" }, { k: "u", z: "ri" }, { k: "i", z: "rm" }, { k: "o", z: "rr" }, { k: "p", z: "rp" },
+          { k: "[", z: "rp" }, { k: "]", z: "rp" }, { k: "\\", z: "rp" }
+        ],
+        [
+          { k: "CAPS", label: "Caps", z: "lp", w: "wide-175" },
+          { k: "a", z: "lp" }, { k: "s", z: "lr" }, { k: "d", z: "lm" }, { k: "f", z: "li" }, { k: "g", z: "li" },
+          { k: "h", z: "ri" }, { k: "j", z: "ri" }, { k: "k", z: "rm" }, { k: "l", z: "rr" }, { k: ";", z: "rp" },
+          { k: "'", z: "rp" }, { k: "ENTER", label: "Enter", z: "rp", w: "wide-175" }
+        ],
+        [
+          { k: "SHIFT", label: "Shift", z: "lp", w: "wide-2" },
+          { k: "z", z: "lp" }, { k: "x", z: "lr" }, { k: "c", z: "lm" }, { k: "v", z: "li" }, { k: "b", z: "li" },
+          { k: "n", z: "ri" }, { k: "m", z: "ri" }, { k: ",", z: "rm" }, { k: ".", z: "rr" }, { k: "/", z: "rp" },
+          { k: "RSHIFT", label: "Shift", z: "rp", w: "wide-2" }
+        ],
+        [
+          { k: " ", label: "Space", z: "th", w: "wide-space" }
+        ]
+      ];
+
+      let activeMode = "home";
+      let targetText = DRILLS.home.text;
+      let startTime = null;
+      let elapsedTimer = null;
+      let showHeatmap = true;
+      let prevTypedLen = 0;
+      let sessionErrors = 0;
+      let totalKeystrokes = 0;
+      let sessionLogged = false;
+
+      function normalizeKey(ch) {
+        if (!ch) return "";
+        if (ch === " ") return " ";
+        const map = { "!": "1", "@": "2", "#": "3", "$": "4", "%": "5", "^": "6", "&": "7", "*": "8", "(": "9", ")": "0", "_": "-", "+": "=", "{": "[", "}": "]", "|": "\\", ":": ";", '"': "'", "<": ",", ">": ".", "?": "/", "~": "`" };
+        if (map[ch]) return map[ch];
+        return ch.toLowerCase();
+      }
+
+      function getDrillText(mode) {
+        if (mode === "missed") {
+          const missed = H.getMissedWords();
+          if (missed.length === 0) {
+            return {
+              title: "Missed Words Queue (Empty)",
+              text: "No missed words queued yet. Evaluate a dictation in the Simulator or practice SSC Words above."
+            };
+          }
+          return {
+            title: "Missed Words Queue (" + missed.length + " words)",
+            text: missed.slice(0, 25).map((m) => m.word).join(" ")
+          };
+        }
+        return DRILLS[mode] || DRILLS.home;
+      }
+
+      function updateMissedTabLabel() {
+        const count = H.getMissedWords().length;
+        document.getElementById("tab-missed").textContent = "Missed Words Queue (" + count + ")";
+      }
+
+      function renderKeyboard(nextChar) {
+        const kb = document.getElementById("visual-keyboard");
+        const stats = H.getTypingStats();
+        const misses = stats.keyMisses || {};
+        const targetKey = normalizeKey(nextChar);
+        const maxMiss = Math.max(1, ...Object.values(misses));
+
+        kb.innerHTML = KB_ROWS.map((row) => {
+          return '<div class="kb-row">' + row.map((item) => {
+            const count = misses[item.k] || 0;
+            let cls = "kb-key fz-" + item.z + (item.w ? " " + item.w : "");
+            if (targetKey && item.k === targetKey) cls += " is-target";
+            if (showHeatmap && count > 0) {
+              const ratio = count / maxMiss;
+              if (ratio >= 0.66) cls += " heat-high";
+              else if (ratio >= 0.33) cls += " heat-mid";
+              else cls += " heat-low";
+            }
+            const label = item.label || item.k.toUpperCase();
+            const badge = count > 0 && showHeatmap ? `<span class="miss-count">${count}</span>` : "";
+            return `<div class="${cls}">${H.escapeHtml(label)}${badge}</div>`;
+          }).join("") + "</div>";
+        }).join("");
+
+        document.getElementById("next-key-badge").textContent =
+          "NEXT KEY: " + (nextChar === " " ? "SPACE" : nextChar ? nextChar.toUpperCase() : "DONE");
+
+        const top = Object.entries(misses).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        document.getElementById("top-missed-keys").textContent =
+          top.length ? " " + top.map(([k, v]) => (k === " " ? "SPACE" : k.toUpperCase()) + " (" + v + ")").join(", ") : " No misses recorded yet.";
+      }
+
+      function renderPrompt(typed) {
+        const promptEl = document.getElementById("typing-prompt");
+        const chars = targetText.split("");
+        promptEl.innerHTML = chars.map((ch, idx) => {
+          const disp = ch === " " ? " " : H.escapeHtml(ch);
+          if (idx < typed.length) {
+            return typed[idx] === ch
+              ? `<span class="ch-done">${disp}</span>`
+              : `<span class="ch-err">${disp}</span>`;
+          }
+          if (idx === typed.length) return `<span class="ch-cur">${disp}</span>`;
+          return disp;
+        }).join("");
+      }
+
+      function updateMetrics(typed) {
+        const elapsedSec = startTime ? Math.max(1, (Date.now() - startTime) / 1000) : 0;
+        const mins = elapsedSec / 60;
+        let currentMistakes = 0;
+        for (let i = 0; i < typed.length; i++) {
+          if (typed[i] !== targetText[i]) currentMistakes += 1;
+        }
+        const gross = mins > 0 ? Math.round((typed.length / 5) / mins) : 0;
+        const net = mins > 0 ? Math.max(0, Math.round(((typed.length - currentMistakes) / 5) / mins)) : 0;
+        const acc = totalKeystrokes > 0 ? Math.max(0, Math.round(((totalKeystrokes - sessionErrors) / totalKeystrokes) * 100)) : 100;
+        const prog = targetText.length ? Math.min(100, Math.round((typed.length / targetText.length) * 100)) : 0;
+
+        document.getElementById("tp-gross").textContent = gross;
+        document.getElementById("tp-net").textContent = net;
+        document.getElementById("tp-acc").textContent = acc + "%";
+        document.getElementById("tp-err").textContent = sessionErrors;
+        document.getElementById("tp-prog").textContent = prog + "% completed";
+
+        const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+        const ss = String(Math.floor(elapsedSec % 60)).padStart(2, "0");
+        document.getElementById("tp-elapsed").textContent = mm + ":" + ss;
+        return { gross, net, acc, elapsedSec };
+      }
+
+      function startDrill(mode) {
+        activeMode = mode;
+        const d = getDrillText(mode);
+        targetText = d.text;
+        document.getElementById("active-drill-title").textContent = d.title;
+        document.getElementById("btn-clear-missed").style.display = mode === "missed" ? "inline-flex" : "none";
+
+        document.querySelectorAll(".drill-tab").forEach((btn) => {
+          const isActive = btn.getAttribute("data-mode") === mode;
+          btn.className = "btn btn-sm drill-tab" + (isActive ? " btn-navy" : "");
+        });
+
+        const input = document.getElementById("typing-input");
+        input.value = "";
+        input.focus();
+        startTime = null;
+        prevTypedLen = 0;
+        sessionErrors = 0;
+        totalKeystrokes = 0;
+        sessionLogged = false;
+        if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+
+        updateMissedTabLabel();
+        renderPrompt("");
+        renderKeyboard(targetText[0]);
+        updateMetrics("");
+      }
+
+      const inputEl = document.getElementById("typing-input");
+      ["paste", "copy", "cut", "drop"].forEach((evt) => {
+        inputEl.addEventListener(evt, (e) => {
+          if (H.getExamLock()) {
+            e.preventDefault();
+            H.showToast("Blocked (" + evt + ") — Exam Lock is ON.", "warn");
+          }
+        });
+      });
+
+      inputEl.addEventListener("input", () => {
+        const typed = inputEl.value;
+        if (!startTime && typed.length > 0) {
+          startTime = Date.now();
+          elapsedTimer = setInterval(() => updateMetrics(inputEl.value), 500);
+        }
+
+        if (typed.length > prevTypedLen) {
+          const newIdx = typed.length - 1;
+          totalKeystrokes += 1;
+          if (newIdx < targetText.length && typed[newIdx] !== targetText[newIdx]) {
+            sessionErrors += 1;
+            const stats = H.getTypingStats();
+            const mk = normalizeKey(targetText[newIdx]);
+            if (mk) {
+              stats.keyMisses = stats.keyMisses || {};
+              stats.keyMisses[mk] = (stats.keyMisses[mk] || 0) + 1;
+              H.saveTypingStats(stats);
+            }
+          }
+        }
+        prevTypedLen = typed.length;
+
+        renderPrompt(typed);
+        renderKeyboard(targetText[typed.length] || "");
+        const metrics = updateMetrics(typed);
+
+        if (typed.length >= targetText.length && !sessionLogged) {
+          sessionLogged = true;
+          clearInterval(elapsedTimer);
+          elapsedTimer = null;
+          const stats = H.getTypingStats();
+          stats.lastWpm = metrics.net;
+          stats.lastAccuracy = metrics.acc;
+          stats.sessions = (stats.sessions || 0) + 1;
+          H.saveTypingStats(stats);
+          H.showToast("Drill complete! Net: " + metrics.net + " WPM | Acc: " + metrics.acc + "%");
+        }
+      });
+
+      document.querySelectorAll(".drill-tab").forEach((btn) => {
+        btn.addEventListener("click", () => startDrill(btn.getAttribute("data-mode")));
+      });
+
+      document.getElementById("btn-new-drill").addEventListener("click", () => startDrill(activeMode));
+
+      document.getElementById("btn-toggle-heatmap").addEventListener("click", (e) => {
+        showHeatmap = !showHeatmap;
+        e.target.textContent = "Heatmap: " + (showHeatmap ? "ON" : "OFF");
+        renderKeyboard(targetText[inputEl.value.length] || "");
+      });
+
+      document.getElementById("btn-reset-heatmap").addEventListener("click", () => {
+        const stats = H.getTypingStats();
+        stats.keyMisses = {};
+        H.saveTypingStats(stats);
+        renderKeyboard(targetText[inputEl.value.length] || "");
+        H.showToast("Per-key miss heatmap reset.");
+      });
+
+      document.getElementById("btn-clear-missed").addEventListener("click", () => {
+        H.clearMissedWords();
+        startDrill("missed");
+        H.showToast("Missed words queue cleared.");
+      });
+
+      document.getElementById("btn-log-typing").addEventListener("click", () => {
+        const mins = Math.max(5, Math.round((startTime ? (Date.now() - startTime) / 60000 : 5)));
+        H.addDailyMinutes("typing", mins);
+        H.showToast("Logged +" + mins + " min to Touch Typing block.");
+      });
+
+      // Check URL query param for ?mode=missed
+      const params = new URLSearchParams(window.location.search);
+      window.StenoStartTypingDrill = startDrill;
+      const initialMode = params.get("mode") || "home";
+      startDrill(initialMode === "missed" || DRILLS[initialMode] ? initialMode : "home");
+    })();
+  </script>
+  <script>
+(function () {
+      const H = window.StenoHub;
+
+      const PHASES = [
+        {
+          id: "p1",
+          title: "Phase 1: Day 0 Foundation (Post-Class 10 Boards)",
+          target: "Strokes + Home Row",
+          items: [
+            "Learn Pitman consonants, vowels, and proper joining angles",
+            "Set up dedicated ruled shorthand notebook + HB pencils/pen",
+            "Complete Home/Top/Bottom row touch typing (zero looking down)",
+            "Establish daily 6-block routine & log Week 1 Work Meter"
+          ]
+        },
+        {
+          id: "p2",
+          title: "Phase 2: Theory Consolidation",
+          target: "Complete Rule Book",
+          items: [
+            "Master circles, loops, large/small hooks, and upward/downward R/L",
+            "Drill halving, doubling, prefixes, and suffixes daily",
+            "Memorize all core grammalogues & contractions with flashcards",
+            "Reach 25 WPM touch typing at >= 95% accuracy"
+          ]
+        },
+        {
+          id: "p3",
+          title: "Phase 3: Slow Dictation Entry (40–60 WPM)",
+          target: "Seen KC & Easy Text",
+          items: [
+            "Take 10-minute seen dictations at 40–50 WPM cleanly",
+            "Transcribe immediately in Simulator & audit every outline",
+            "Maintain Missed Words Queue & drill weak outlines daily",
+            "Begin NCERT/basic English grammar & Reasoning fundamentals"
+          ]
+        },
+        {
+          id: "p4",
+          title: "Phase 4: Core Speed Building (60–80 WPM)",
+          target: "Grade D Baseline",
+          items: [
+            "Sustain 80 WPM dictation on seen Kailash Chandra passages",
+            "Start unseen editorial passages at 65–75 WPM",
+            "Push touch typing speed to 35–40 WPM (97%+ accuracy)",
+            "Take weekly sectional CBT English + Reasoning quizzes"
+          ]
+        },
+        {
+          id: "p5",
+          title: "Phase 5: Grade C Speed Push (80–100 WPM)",
+          target: "100 WPM Target",
+          items: [
+            "Build specialized outlines: legal, parliamentary & administrative terms",
+            "Complete 10-minute unseen dictations at 100 WPM regularly",
+            "Consistently hold Error % <= 5.0% (UR) / <= 7.0% (Reserved)",
+            "Practice blind dictation mode without teleprompter text"
+          ]
+        },
+        {
+          id: "p6",
+          title: "Phase 6: CBT Mastery (155+ / 200)",
+          target: "Eng 82+ | Reas 45+ | GK 28+",
+          items: [
+            "English (100 marks): cloze, idioms, narration, voice, error spotting",
+            "Reasoning (50 marks): hit 45+ with timed 35-minute sets",
+            "GK/Current Affairs (50 marks): static polity, Assam/NE context, science",
+            "Maintain error log for every wrong CBT mock question"
+          ]
+        },
+        {
+          id: "p7",
+          title: "Phase 7: Integrated Full Mock Simulation",
+          target: "Exam-Day Stamina",
+          items: [
+            "Run full 2-hr CBT mock in single sitting under Exam Lock",
+            "Back-to-back 10-min 100 WPM dictation + 40-min transcription",
+            "Average 155+ / 200 across at least 10 full CBT mocks",
+            "Average <= 3.5% error margin for safe Grade C buffer"
+          ]
+        },
+        {
+          id: "p8",
+          title: "Phase 8: Exam Year Final Taper & Age-18 Readiness",
+          target: "First-Attempt Execution",
+          items: [
+            "Verify Age 18 eligibility cutoff, Class 12 & ID documents",
+            "Revise only high-frequency missed outlines & GK revision sheets",
+            "Sleep, wrist ergonomics & eye-strain pacing before CBT/Skill Test",
+            "Final dress rehearsal with Tier 3 audio & 40-min hard timer"
+          ]
+        }
+      ];
+
+      function renderDailyChecklist() {
+        const summary = H.getDailySummary();
+        document.getElementById("rm-daily-date").textContent = summary.date;
+        document.getElementById("rm-streak-badge").textContent = "STREAK: " + summary.streak + " DAY" + (summary.streak === 1 ? "" : "S");
+        document.getElementById("rm-daily-summary").textContent =
+          summary.totalMinutes + " / " + summary.targetMinutes + " min completed (" + summary.pct + "%) • " + summary.completedBlocks + " / " + summary.totalBlocks + " blocks";
+        document.getElementById("rm-target-display").textContent = "Target: " + summary.targetMinutes + " min";
+        const bar = document.getElementById("rm-daily-bar");
+        bar.style.width = summary.pct + "%";
+        bar.className = "meter-fill " + (summary.pct >= 100 ? "green" : summary.pct >= 50 ? "" : "amber");
+
+        const container = document.getElementById("daily-blocks-list");
+        container.innerHTML = H.DAILY_BLOCKS.map((b) => {
+          const checked = Boolean(summary.state.done[b.id]);
+          const mins = Number(summary.state.minutes[b.id] || 0);
+          return `<div class="daily-row">
+            <input type="checkbox" class="daily-chk" data-id="${b.id}" ${checked ? "checked" : ""} aria-label="Mark ${H.escapeHtml(b.label)} complete" />
+            <div><strong>${H.escapeHtml(b.label)}</strong> <span class="text-xs text-muted mono">(suggested ${b.defaultMin}m)</span></div>
+            <input type="number" class="daily-min" data-id="${b.id}" min="0" max="360" value="${mins}" aria-label="${H.escapeHtml(b.label)} minutes" />
+            <div class="btn-group">
+              <button class="btn btn-sm btn-add-min" data-id="${b.id}" data-add="15" type="button">+15m</button>
+              <button class="btn btn-sm btn-add-min" data-id="${b.id}" data-add="30" type="button">+30m</button>
+            </div>
+          </div>`;
+        }).join("");
+
+        container.querySelectorAll(".daily-chk").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const id = chk.getAttribute("data-id");
+            const st = H.getDailyState();
+            st.done[id] = chk.checked;
+            if (chk.checked && !Number(st.minutes[id])) {
+              const blk = H.DAILY_BLOCKS.find((x) => x.id === id);
+              st.minutes[id] = blk ? blk.defaultMin : 30;
+            }
+            H.saveDailyState(st);
+            window.StenoRefreshRoadmap = function(){ renderDailyChecklist(); renderPhases(); renderWeeklyLogs(); };
+      renderDailyChecklist();
+          });
+        });
+
+        container.querySelectorAll(".daily-min").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const id = inp.getAttribute("data-id");
+            const val = Math.max(0, Math.round(Number(inp.value) || 0));
+            const st = H.getDailyState();
+            st.minutes[id] = val;
+            st.done[id] = val > 0;
+            H.saveDailyState(st);
+            window.StenoRefreshRoadmap = function(){ renderDailyChecklist(); renderPhases(); renderWeeklyLogs(); };
+      renderDailyChecklist();
+          });
+        });
+
+        container.querySelectorAll(".btn-add-min").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            H.addDailyMinutes(btn.getAttribute("data-id"), Number(btn.getAttribute("data-add")));
+            window.StenoRefreshRoadmap = function(){ renderDailyChecklist(); renderPhases(); renderWeeklyLogs(); };
+      renderDailyChecklist();
+          });
+        });
+      }
+
+      function renderPhases() {
+        const state = H.getRoadmapState();
+        let totalItems = 0;
+        let doneItems = 0;
+
+        const html = PHASES.map((phase) => {
+          const pDone = phase.items.filter((_, idx) => Boolean(state[phase.id + "_" + idx])).length;
+          totalItems += phase.items.length;
+          doneItems += pDone;
+          const pct = Math.round((pDone / phase.items.length) * 100);
+          return `<div class="panel mb-0">
+            <div class="panel-header">
+              <span class="panel-title" style="font-size:12px;">${H.escapeHtml(phase.title)}</span>
+              <span class="badge ${pDone === phase.items.length ? "badge-pass" : "badge-info"}">${pDone}/${phase.items.length}</span>
+            </div>
+            <div class="panel-body">
+              <div class="flex-between text-xs mono text-muted mb-2">
+                <span>Focus: ${H.escapeHtml(phase.target)}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="meter meter-sm mb-2">
+                <div class="meter-fill ${pDone === phase.items.length ? "green" : ""}" style="width:${pct}%;"></div>
+              </div>
+              ${phase.items.map((text, idx) => {
+                const key = phase.id + "_" + idx;
+                const checked = Boolean(state[key]);
+                return `<div class="checklist-item ${checked ? "is-done" : ""}">
+                  <input type="checkbox" id="chk-${key}" class="phase-chk" data-key="${key}" ${checked ? "checked" : ""} />
+                  <label for="chk-${key}">${H.escapeHtml(text)}</label>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+        }).join("");
+
+        document.getElementById("phases-container").innerHTML = html;
+        document.getElementById("rm-overall-badge").textContent = doneItems + " / " + totalItems + " DONE";
+        document.getElementById("rm-overall-bar").style.width = Math.round((doneItems / Math.max(1, totalItems)) * 100) + "%";
+
+        document.querySelectorAll(".phase-chk").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const st = H.getRoadmapState();
+            st[chk.getAttribute("data-key")] = chk.checked;
+            H.saveRoadmapState(st);
+            renderPhases();
+          });
+        });
+      }
+
+      // Weekly Mentor Check-In
+      function buildCheckInReport() {
+        const d = document.getElementById("ci-date").value || H.getTodayISO();
+        const stenoWpm = document.getElementById("ci-steno-wpm").value || "-";
+        const dictAcc = document.getElementById("ci-dict-acc").value || "-";
+        const typeWpm = document.getElementById("ci-type-wpm").value || "-";
+        const typeAcc = document.getElementById("ci-type-acc").value || "-";
+        const cbt = document.getElementById("ci-cbt").value || "-";
+        const fixesRaw = document.getElementById("ci-fixes").value.trim() || "1. \n2. \n3. ";
+        const summary = H.getDailySummary();
+        const report = [
+          "SSC STENOGRAPHER GRADE C — WEEKLY MENTOR CHECK-IN",
+          "Edition: Pathsala / Assam | Date: " + d,
+          "--------------------------------------------------",
+          "Shorthand WPM        : " + stenoWpm,
+          "Dictation Accuracy % : " + dictAcc + (dictAcc !== "-" ? "%" : ""),
+          "Typing WPM           : " + typeWpm,
+          "Typing Accuracy %    : " + typeAcc + (typeAcc !== "-" ? "%" : ""),
+          "CBT Mock /200        : " + cbt + (cbt !== "-" ? " / 200" : ""),
+          "Current Streak       : " + summary.streak + " day(s)",
+          "Today's Output       : " + summary.totalMinutes + " / " + summary.targetMinutes + " min",
+          "",
+          "Top 3 Fixes:",
+          fixesRaw
+        ].join("\n");
+        document.getElementById("ci-preview").value = report;
+        return { d, stenoWpm, dictAcc, typeWpm, typeAcc, cbt, fixes: fixesRaw, report };
+      }
+
+      function prefillCheckIn() {
+        document.getElementById("ci-date").value = H.getTodayISO();
+        const hist = H.getHistory();
+        if (hist.length > 0) {
+          document.getElementById("ci-steno-wpm").value = hist[0].dictationWpm || "";
+          document.getElementById("ci-dict-acc").value = (100 - Number(hist[0].errorPct || 0)).toFixed(1);
+        }
+        const tp = H.getTypingStats();
+        if (tp.lastWpm) document.getElementById("ci-type-wpm").value = tp.lastWpm;
+        if (tp.lastAccuracy) document.getElementById("ci-type-acc").value = tp.lastAccuracy;
+        buildCheckInReport();
+      }
+
+      function renderWeeklyLogs() {
+        const logs = H.getWeeklyLogs();
+        const tbody = document.getElementById("weekly-log-tbody");
+        if (logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="text-muted">No weekly check-ins saved yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = logs.map((row, idx) => `<tr>
+          <td class="mono">${H.escapeHtml(row.d)}</td>
+          <td class="mono">${H.escapeHtml(row.stenoWpm)}</td>
+          <td class="mono">${H.escapeHtml(row.dictAcc)}%</td>
+          <td class="mono">${H.escapeHtml(row.typeWpm)}</td>
+          <td class="mono">${H.escapeHtml(row.typeAcc)}%</td>
+          <td class="mono">${H.escapeHtml(row.cbt)}</td>
+          <td style="white-space:pre-line;font-size:11.5px;">${H.escapeHtml(row.fixes)}</td>
+          <td class="no-print"><button class="btn btn-sm btn-del-wk" data-idx="${idx}" type="button">Del</button></td>
+        </tr>`).join("");
+
+        tbody.querySelectorAll(".btn-del-wk").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            const current = H.getWeeklyLogs();
+            current.splice(idx, 1);
+            H.saveWeeklyLogs(current);
+            renderWeeklyLogs();
+          });
+        });
+      }
+
+      document.getElementById("btn-reset-today").addEventListener("click", () => {
+        H.saveDailyState({
+          date: H.getTodayISO(),
+          minutes: { theory: 0, typing: 0, dictation: 0, transcription: 0, cbt: 0, audit: 0 },
+          done: { theory: false, typing: false, dictation: false, transcription: false, cbt: false, audit: false }
+        });
+        window.StenoRefreshRoadmap = function(){ renderDailyChecklist(); renderPhases(); renderWeeklyLogs(); };
+      renderDailyChecklist();
+        H.showToast("Today's checklist reset.");
+      });
+
+      ["ci-date", "ci-steno-wpm", "ci-dict-acc", "ci-type-wpm", "ci-type-acc", "ci-cbt", "ci-fixes"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", buildCheckInReport);
+      });
+
+      document.getElementById("btn-prefill-checkin").addEventListener("click", () => {
+        prefillCheckIn();
+        H.showToast("Auto-filled latest simulator and typing stats.");
+      });
+
+      document.getElementById("btn-copy-checkin").addEventListener("click", () => {
+        const text = buildCheckInReport().report;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            H.showToast("Weekly Check-In copied to clipboard.");
+          }).catch(() => {
+            document.getElementById("ci-preview").select();
+            document.execCommand("copy");
+            H.showToast("Weekly Check-In copied to clipboard.");
+          });
+        } else {
+          document.getElementById("ci-preview").select();
+          document.execCommand("copy");
+          H.showToast("Weekly Check-In copied to clipboard.");
+        }
+      });
+
+      document.getElementById("btn-download-checkin").addEventListener("click", () => {
+        const data = buildCheckInReport();
+        const blob = new Blob([data.report], { type: "text/markdown;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ssc-steno-checkin-" + data.d + ".md";
+        a.click();
+      });
+
+      document.getElementById("btn-save-checkin").addEventListener("click", () => {
+        const data = buildCheckInReport();
+        const logs = H.getWeeklyLogs();
+        logs.unshift(data);
+        H.saveWeeklyLogs(logs.slice(0, 52));
+        renderWeeklyLogs();
+        H.showToast("Weekly Check-In saved to local log.");
+      });
+
+      window.StenoRefreshRoadmap = function(){ renderDailyChecklist(); renderPhases(); renderWeeklyLogs(); };
+      renderDailyChecklist();
+      renderPhases();
+      prefillCheckIn();
+      renderWeeklyLogs();
+    })();
+  </script>
+  <script>
+    (function () {
+      function switchTab(tab, typingMode) {
+        var tabs = ["home", "simulator", "typing", "roadmap"];
+        if (tabs.indexOf(tab) === -1) tab = "home";
+        document.querySelectorAll(".app-tab-view").forEach(function (v) {
+          v.classList.toggle("is-active", v.id === "view-" + tab);
+        });
+        document.querySelectorAll(".nav-tab").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        if (tab === "home" && window.StenoRefreshHome) window.StenoRefreshHome();
+        if (tab === "roadmap" && window.StenoRefreshRoadmap) window.StenoRefreshRoadmap();
+        if (tab === "typing" && window.StenoStartTypingDrill && typingMode) {
+          window.StenoStartTypingDrill(typingMode);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      window.StenoSwitchTab = switchTab;
+
+      document.querySelectorAll(".nav-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-switch-tab]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          switchTab(el.getAttribute("data-switch-tab"), el.getAttribute("data-typing-mode") || null);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
